@@ -57,7 +57,12 @@ fun filterWebCatalog(entries: List<StoreWebEntry>, query: String, category: Stri
     return entries.filter { entry ->
         val matchesQuery = normalized.isEmpty() || entry.name.lowercase().contains(normalized) ||
             entry.description.lowercase().contains(normalized)
-        val matchesCategory = category == null || entry.category == category
+        val matchesCategory = when (category) {
+            null -> true
+            "Web apps" -> entry.type == StoreWebEntryType.WEB_APP
+            "External stores" -> entry.type == StoreWebEntryType.EXTERNAL_STORE
+            else -> entry.category == category
+        }
         matchesQuery && matchesCategory
     }
 }
