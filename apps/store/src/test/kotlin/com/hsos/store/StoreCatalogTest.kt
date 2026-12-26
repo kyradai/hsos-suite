@@ -13,6 +13,7 @@ class StoreCatalogTest {
     @Test fun searchMatchesNameAndDescriptionCaseInsensitively() {
         assertEquals(listOf("writer"), filterCatalog(initialCatalog, "WRITER", null).map { it.id })
         assertEquals(listOf("share"), filterCatalog(initialCatalog, "AirDrop", null).map { it.id })
+        assertEquals(listOf("tasks"), filterCatalog(initialCatalog, "filters", null).map { it.id })
     }
 
     @Test fun categoryFilterOnlyReturnsSelectedCategory() {
@@ -25,12 +26,12 @@ class StoreCatalogTest {
         assertEquals(initialCatalog.size, filterCatalog(initialCatalog, "  ", null).size)
     }
 
-    @Test fun firstProductivityAppsAreListedAsEssential() {
-        val notes = initialCatalog.single { it.id == "notes" }
-        val calculator = initialCatalog.single { it.id == "calculator" }
-        assertTrue(notes.isEssential)
-        assertTrue(calculator.isEssential)
-        assertEquals(AppAvailability.IN_DEVELOPMENT, notes.availability)
-        assertEquals(AppAvailability.IN_DEVELOPMENT, calculator.availability)
+    @Test fun productivityEssentialsAreListedCorrectly() {
+        val ids = listOf("notes", "calculator", "tasks")
+        ids.forEach { id ->
+            val app = initialCatalog.single { it.id == id }
+            assertTrue(app.isEssential)
+            assertEquals(AppAvailability.IN_DEVELOPMENT, app.availability)
+        }
     }
 }

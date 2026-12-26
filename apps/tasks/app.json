@@ -1,0 +1,13 @@
+{
+  "id": "tasks",
+  "name": "HSOS Tasks",
+  "packageName": "com.hsos.tasks",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "productivity-essentials",
+  "status": "in-development",
+  "releaseTagPattern": "hsos-tasks-v<semver>",
+  "apkAssetPattern": "hsos-tasks-<version>.apk",
+  "description": "Offline-first tasks with completion, search and filters."
+}

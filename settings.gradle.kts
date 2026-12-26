@@ -10,4 +10,5 @@ include(
     ":apps:store",
     ":apps:calculator",
     ":apps:notes",
+    ":apps:tasks",
 )

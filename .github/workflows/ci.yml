@@ -43,28 +43,32 @@ jobs:
           gradle \
             :apps:store:testDebugUnitTest \
             :apps:calculator:testDebugUnitTest \
-            :apps:notes:testDebugUnitTest
+            :apps:notes:testDebugUnitTest \
+            :apps:tasks:testDebugUnitTest
       - name: Run Android lint for every app
         run: |
           gradle \
             :apps:store:lintRelease \
             :apps:calculator:lintRelease \
-            :apps:notes:lintRelease
+            :apps:notes:lintRelease \
+            :apps:tasks:lintRelease
       - name: Compile every release APK
         run: |
           gradle \
             :apps:store:assembleRelease \
             :apps:calculator:assembleRelease \
-            :apps:notes:assembleRelease
+            :apps:notes:assembleRelease \
+            :apps:tasks:assembleRelease
       - name: Validate release APK package IDs and hashes
         shell: bash
         run: |
           set -euo pipefail
-          for APP in store calculator notes; do
+          for APP in store calculator notes tasks; do
             case "$APP" in
               store) PACKAGE="com.hsos.store" ;;
               calculator) PACKAGE="com.hsos.calculator" ;;
               notes) PACKAGE="com.hsos.notes" ;;
+              tasks) PACKAGE="com.hsos.tasks" ;;
             esac
             APK="apps/$APP/build/outputs/apk/release/$APP-release-unsigned.apk"
             test -s "$APK"
