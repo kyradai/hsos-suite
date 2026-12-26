@@ -1,6 +1,5 @@
 package com.hsos.apphost
 
-import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -10,7 +9,6 @@ import android.provider.CalendarContract
 import android.provider.ContactsContract
 import android.provider.MediaStore
 import android.provider.Settings
-import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -33,7 +31,12 @@ class AppHostActivity : ComponentActivity() {
                 if (profile.id == "weather") {
                     WeatherScreen()
                 } else {
-                    AppHostScreen(profile = profile, onAction = ::runAction)
+                    AppHostScreen(
+                        profile = profile,
+                        onAction = ::runAction,
+                        initialHomeAssistantUrl = getSharedPreferences("hsos_service_preferences", MODE_PRIVATE)
+                            .getString("home_assistant_url", "http://homeassistant.local:8123"),
+                    )
                 }
             }
         }
@@ -41,7 +44,14 @@ class AppHostActivity : ComponentActivity() {
 
     private fun runAction(action: AppAction) {
         if (action.kind == ActionKind.HOME_ASSISTANT) {
-            configureHomeAssistant()
+            val raw = action.targetUrl ?: return
+            getSharedPreferences("hsos_service_preferences", MODE_PRIVATE).edit()
+                .putString("home_assistant_url", raw).apply()
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(raw)))
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(this, "No browser is available to open Home Assistant.", Toast.LENGTH_LONG).show()
+            }
             return
         }
         if (action.kind == ActionKind.INFO) {
@@ -58,36 +68,6 @@ class AppHostActivity : ComponentActivity() {
         }
     }
 
-
-    private fun configureHomeAssistant() {
-        val preferences = getSharedPreferences("hsos_service_preferences", MODE_PRIVATE)
-        val input = EditText(this).apply {
-            hint = "http://homeassistant.local:8123"
-            setSingleLine(true)
-            setText(preferences.getString("home_assistant_url", "http://homeassistant.local:8123"))
-            setSelection(text.length)
-        }
-        AlertDialog.Builder(this)
-            .setTitle("Home Assistant server")
-            .setMessage("Enter the address of your own Home Assistant instance.")
-            .setView(input)
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Save and open") { _, _ ->
-                val raw = input.text.toString().trim().trimEnd('/')
-                val uri = runCatching { Uri.parse(raw) }.getOrNull()
-                if (uri == null || uri.host.isNullOrBlank() || uri.scheme !in setOf("http", "https")) {
-                    Toast.makeText(this, "Enter a valid http:// or https:// server address.", Toast.LENGTH_LONG).show()
-                    return@setPositiveButton
-                }
-                preferences.edit().putString("home_assistant_url", raw).apply()
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, uri))
-                } catch (_: ActivityNotFoundException) {
-                    Toast.makeText(this, "No browser is available to open Home Assistant.", Toast.LENGTH_LONG).show()
-                }
-            }
-            .show()
-    }
 
     private fun createIntent(action: AppAction): Intent {
         return when (action.kind) {
