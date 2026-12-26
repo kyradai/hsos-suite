@@ -774,12 +774,13 @@ private fun actionsFor(id: String): List<AppAction> = when (id) {
         action("Choose a file", "Pick a file before sharing it with an installed share target.", ActionKind.OPEN_DOCUMENT, "*/*"),
     )
     "backup" -> listOf(action("Create a backup file", "Choose a destination for a placeholder backup file. Verified backup and encryption are not enabled yet.", ActionKind.CREATE_DOCUMENT, "application/octet-stream", "HSOS-backup.bin"))
-    "sync", "cloud" -> listOf(action("Choose a folder", "Select a folder through Android's Storage Access Framework. No remote sync provider is configured in this build.", ActionKind.OPEN_TREE))
+    "sync" -> listOf(action("Local network sync", "HSOS Sync is intended for direct local-network transfers without a cloud account. The sync engine is not implemented in this build.", ActionKind.INFO))
+    "cloud" -> listOf(action("Open Google Drive", "Open the official Google Drive web app in your browser.", ActionKind.OPEN_URL, url = "https://drive.google.com/"))
     "gallery" -> listOf(
         action("Choose photos", "Use Android's photo picker/document provider.", ActionKind.PICK_IMAGE),
         action("Choose videos", "Use Android's video picker/document provider.", ActionKind.PICK_VIDEO),
     )
-    "music", "podcasts", "audio" -> listOf(action("Choose audio", "Choose local audio through Android's document provider. Playback library features are still in development.", ActionKind.PICK_AUDIO))
+    "music", "audio" -> listOf(action("Choose audio", "Choose local audio through Android's document provider. Playback library features are still in development.", ActionKind.PICK_AUDIO))
     "video" -> listOf(action("Choose a video", "Choose local video through Android's document provider. The full player is still in development.", ActionKind.PICK_VIDEO))
     "recorder" -> listOf(action("Open audio recorder", "Hand recording to an installed Android recording app. A background HSOS recorder is not included yet.", ActionKind.RECORD_AUDIO))
     "comics" -> listOf(action("Choose comic images", "Choose local comic/image files. A dedicated reader is still in development.", ActionKind.OPEN_DOCUMENT, "image/*"))
