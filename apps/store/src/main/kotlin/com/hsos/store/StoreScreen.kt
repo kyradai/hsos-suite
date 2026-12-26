@@ -55,7 +55,7 @@ fun StoreScreen() {
                 title = {
                     Column {
                         Text("HSOS Store", fontWeight = FontWeight.SemiBold)
-                        Text("84 independent app targets", style = MaterialTheme.typography.labelMedium,
+                        Text("83 apps · 1 retired compatibility package", style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
