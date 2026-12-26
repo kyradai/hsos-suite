@@ -1,5 +1,7 @@
 package com.hsos.store
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -33,14 +35,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.hsos.designsystem.HSOSAppearanceSettings
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StoreScreen() {
     var search by rememberSaveable { mutableStateOf("") }
     var selectedCategory by rememberSaveable { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
     val categories = listOf("All", "Core", "Communication", "Office", "Productivity", "Files", "Sharing", "Media", "Internet", "Connectivity", "Privacy", "Device", "Personal")
     val visibleApps = filterCatalog(initialCatalog, search, selectedCategory)
 
@@ -59,12 +64,44 @@ fun StoreScreen() {
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
+            Card(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Aurora Store", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer)
+                        Text(
+                            "Optional external app source. Aurora Store is maintained separately from HSOS.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                    }
+                    Button(onClick = {
+                        val launchIntent = context.packageManager.getLaunchIntentForPackage("com.aurora.store")
+                        if (launchIntent != null) {
+                            context.startActivity(launchIntent)
+                        } else {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://auroraoss.com/")))
+                        }
+                    }) {
+                        Text(if (context.packageManager.getLaunchIntentForPackage("com.aurora.store") != null) "Open" else "Get")
+                    }
+                }
+            }
+            HSOSAppearanceSettings()
             OutlinedTextField(
                 value = search,
                 onValueChange = { search = it },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 singleLine = true,
-                label = { Text("Search apps") },
+                label = { Text("Search HSOS apps") },
                 shape = RoundedCornerShape(24.dp),
             )
             LazyRow(
@@ -84,7 +121,7 @@ fun StoreScreen() {
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(selectedCategory ?: "Explore apps", style = MaterialTheme.typography.titleMedium,
+                Text(selectedCategory ?: "Explore HSOS apps", style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.weight(1f))
                 Text("${visibleApps.size} apps", style = MaterialTheme.typography.labelMedium,
