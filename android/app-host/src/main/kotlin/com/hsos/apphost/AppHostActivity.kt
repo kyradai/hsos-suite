@@ -1,5 +1,6 @@
 package com.hsos.apphost
 
+import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -9,6 +10,7 @@ import android.provider.CalendarContract
 import android.provider.ContactsContract
 import android.provider.MediaStore
 import android.provider.Settings
+import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -38,6 +40,10 @@ class AppHostActivity : ComponentActivity() {
     }
 
     private fun runAction(action: AppAction) {
+        if (action.kind == ActionKind.HOME_ASSISTANT) {
+            configureHomeAssistant()
+            return
+        }
         if (action.kind == ActionKind.INFO) {
             Toast.makeText(this, action.description, Toast.LENGTH_LONG).show()
             return
@@ -50,6 +56,37 @@ class AppHostActivity : ComponentActivity() {
         } catch (_: SecurityException) {
             Toast.makeText(this, "Android did not allow this action. Check the system permission or role.", Toast.LENGTH_LONG).show()
         }
+    }
+
+
+    private fun configureHomeAssistant() {
+        val preferences = getSharedPreferences("hsos_service_preferences", MODE_PRIVATE)
+        val input = EditText(this).apply {
+            hint = "http://homeassistant.local:8123"
+            setSingleLine(true)
+            setText(preferences.getString("home_assistant_url", "http://homeassistant.local:8123"))
+            setSelection(text.length)
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Home Assistant server")
+            .setMessage("Enter the address of your own Home Assistant instance.")
+            .setView(input)
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Save and open") { _, _ ->
+                val raw = input.text.toString().trim().trimEnd('/')
+                val uri = runCatching { Uri.parse(raw) }.getOrNull()
+                if (uri == null || uri.host.isNullOrBlank() || uri.scheme !in setOf("http", "https")) {
+                    Toast.makeText(this, "Enter a valid http:// or https:// server address.", Toast.LENGTH_LONG).show()
+                    return@setPositiveButton
+                }
+                preferences.edit().putString("home_assistant_url", raw).apply()
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
+                } catch (_: ActivityNotFoundException) {
+                    Toast.makeText(this, "No browser is available to open Home Assistant.", Toast.LENGTH_LONG).show()
+                }
+            }
+            .show()
     }
 
     private fun createIntent(action: AppAction): Intent {
@@ -111,6 +148,8 @@ class AppHostActivity : ComponentActivity() {
             ActionKind.SECURITY_SETTINGS -> Intent(Settings.ACTION_SECURITY_SETTINGS)
             ActionKind.DEVICE_SETTINGS -> Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)
             ActionKind.MAIL -> Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+            ActionKind.OPEN_URL -> Intent(Intent.ACTION_VIEW, Uri.parse(action.targetUrl ?: error("Missing service URL.")))
+            ActionKind.HOME_ASSISTANT -> error("Home Assistant requires a server address.")
             ActionKind.INFO -> Intent(Settings.ACTION_SETTINGS)
         }
     }
