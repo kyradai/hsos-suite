@@ -30,6 +30,7 @@ class AppHostActivity : ComponentActivity() {
                 when (profile.id) {
                     "weather" -> WeatherScreen()
                     "calendar" -> OfflineCalendarScreen()
+                    "device", "storage", "battery", "sensors", "compass", "display" -> DeviceToolsScreen(profile.id)
                     else -> AppHostScreen(
                         profile = profile,
                         onAction = ::runAction,
