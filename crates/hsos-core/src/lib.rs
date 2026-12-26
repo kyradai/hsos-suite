@@ -29,9 +29,7 @@ pub struct AppIdError;
 
 impl std::fmt::Display for AppIdError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(
-            "application ID must contain 1-64 lowercase ASCII letters, digits, or hyphens",
-        )
+        f.write_str("application ID must contain 1-64 lowercase ASCII letters, digits, or hyphens")
     }
 }
 
