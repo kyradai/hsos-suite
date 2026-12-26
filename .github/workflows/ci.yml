@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: hsos-ci-main
   cancel-in-progress: true
@@ -22,7 +22,7 @@ jobs:
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace --locked
   android:
-    name: Build, test and lint the entire HSOS Suite
+    name: Build, test, sign and lint the entire HSOS Suite
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -38,9 +38,34 @@ jobs:
       - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
         with:
           gradle-version: '9.5.0'
-      - name: Test, lint and assemble every app in one Gradle build
+      - name: Prepare private release signing key
+        shell: bash
+        env:
+          HSOS_KEYSTORE_BASE64: ${{ secrets.HSOS_KEYSTORE_BASE64 }}
+          HSOS_KEYSTORE_PASSWORD: ${{ secrets.HSOS_KEYSTORE_PASSWORD }}
+          HSOS_KEY_ALIAS: ${{ secrets.HSOS_KEY_ALIAS }}
+          HSOS_KEY_PASSWORD: ${{ secrets.HSOS_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in HSOS_KEYSTORE_BASE64 HSOS_KEYSTORE_PASSWORD HSOS_KEY_ALIAS HSOS_KEY_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Required signing secret $name is missing."
+              exit 1
+            fi
+          done
+          KEYSTORE="$RUNNER_TEMP/hsos-release.jks"
+          printf '%s' "$HSOS_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          chmod 600 "$KEYSTORE"
+          keytool -list -keystore "$KEYSTORE" -alias "$HSOS_KEY_ALIAS" -storepass "$HSOS_KEYSTORE_PASSWORD" >/dev/null
+          {
+            echo "HSOS_KEYSTORE_FILE=$KEYSTORE"
+            echo "HSOS_KEYSTORE_PASSWORD=$HSOS_KEYSTORE_PASSWORD"
+            echo "HSOS_KEY_ALIAS=$HSOS_KEY_ALIAS"
+            echo "HSOS_KEY_PASSWORD=$HSOS_KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+      - name: Test, lint and assemble every app in one signed Gradle build
         run: gradle hsosSuite
-      - name: Validate every APK package ID and calculate hashes
+      - name: Validate all 84 signed APKs and calculate hashes
         shell: bash
         run: |
           set -euo pipefail
@@ -48,24 +73,58 @@ jobs:
           import hashlib, json, os, pathlib, subprocess
           root = pathlib.Path(".")
           catalog = json.loads((root / "catalog/app-catalog.json").read_text())
-          aapt = pathlib.Path(os.environ["ANDROID_HOME"]) / "build-tools/37.0.0/aapt"
+          build_tools = pathlib.Path(os.environ["ANDROID_HOME"]) / "build-tools/37.0.0"
+          aapt = build_tools / "aapt"
+          apksigner = build_tools / "apksigner"
           apps = catalog["apps"]
           if len(apps) != 84:
               raise SystemExit(f"Expected 84 APK targets, found {len(apps)}")
           seen_ids, seen_packages = set(), set()
+          common_certificate = None
+          apk_paths = []
           for app in apps:
               app_id, package_name = app["id"], app["packageName"]
               if app_id in seen_ids or package_name in seen_packages:
                   raise SystemExit(f"Duplicate app ID or package: {app_id} / {package_name}")
               seen_ids.add(app_id); seen_packages.add(package_name)
-              apk = root / "apps" / app_id / "build/outputs/apk/release" / f"{app_id}-release-unsigned.apk"
-              if not apk.is_file() or apk.stat().st_size == 0:
-                  raise SystemExit(f"Missing release APK: {apk}")
-              result = subprocess.run([str(aapt), "dump", "badging", str(apk)], check=True, capture_output=True, text=True)
-              if f"package: name='{package_name}'" not in result.stdout:
+              output_dir = root / "apps" / app_id / "build/outputs/apk/release"
+              candidates = [p for p in output_dir.glob("*.apk") if not p.name.endswith("-unsigned.apk")]
+              if len(candidates) != 1:
+                  raise SystemExit(f"Expected exactly one signed APK for {app_id}, found {candidates}")
+              apk = candidates[0]
+              if apk.stat().st_size == 0:
+                  raise SystemExit(f"Empty APK: {apk}")
+              badging = subprocess.run([str(aapt), "dump", "badging", str(apk)], check=True, capture_output=True, text=True).stdout
+              if f"package: name='{package_name}'" not in badging:
                   raise SystemExit(f"Package mismatch for {apk}: expected {package_name}")
+              certs = subprocess.run([str(apksigner), "verify", "--verbose", "--print-certs", str(apk)], check=True, capture_output=True, text=True).stdout
+              digest_line = next((line.strip() for line in certs.splitlines() if "certificate SHA-256 digest:" in line), None)
+              if not digest_line:
+                  raise SystemExit(f"No signer certificate digest reported for {apk}")
+              if common_certificate is None:
+                  common_certificate = digest_line
+              elif digest_line != common_certificate:
+                  raise SystemExit(f"Signing certificate mismatch for {apk}: {digest_line}")
+              apk_paths.append(apk)
               print(f"{app_id:20} {hashlib.sha256(apk.read_bytes()).hexdigest()}  {apk}")
-          print(f"Validated {len(apps)} separate release APKs.")
+          if len(apk_paths) != 84:
+              raise SystemExit(f"Expected 84 signed APKs, validated {len(apk_paths)}")
+          print(f"Validated {len(apk_paths)} signed APKs with one consistent certificate.")
           PY
-      # Never upload APKs as Actions artifacts. Signed production APKs are
-      # published directly to GitHub Releases after signing is configured.
+      - name: Publish all signed APKs to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t APKs < <(find apps -path '*/build/outputs/apk/release/*.apk' -type f ! -name '*-unsigned.apk' | sort)
+          if [[ "${#APKs[@]}" -ne 84 ]]; then
+            echo "::error::Expected 84 signed APKs for release, found ${#APKs[@]}."
+            exit 1
+          fi
+          TAG="hsos-suite-build-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$TAG" "${APKs[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "HSOS Suite — signed build ${GITHUB_RUN_NUMBER}" \
+            --notes "84 separately installable, release-signed HSOS Suite APKs. Commit: $GITHUB_SHA. All APKs were checked for package IDs and verified signatures."
