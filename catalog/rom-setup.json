@@ -20,7 +20,18 @@
         "orange",
         "monochrome"
       ],
-      "dynamicColorSource": "Android Monet wallpaper colors when supported"
+      "dynamicColorSource": "Android Monet wallpaper colors when supported",
+      "iconTheming": {
+        "enabledByDefault": true,
+        "style": "monochrome",
+        "colorSource": "Android Monet wallpaper-derived dynamic color scheme",
+        "nativeIconLayer": "Use the app's Android adaptive-icon monochrome layer when available",
+        "fallback": "Generate a monochrome alpha mask from the app's existing launcher icon",
+        "customOverrides": "Allow the user to import, replace, and reset per-app monochrome icon artwork",
+        "normalAndroid": "Apply icon theming inside HSOS Launcher only; do not claim control over other launchers",
+        "futureGsi": "Integrate launcher theming with the platform's themed-icon support and system-wide settings where supported",
+        "iso": "Preinstall HSOS Launcher and seed the same Monet monochrome defaults; platform integration depends on the Android image"
+      }
     },
     "appSelection": {
       "required": [

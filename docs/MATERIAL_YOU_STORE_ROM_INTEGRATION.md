@@ -19,6 +19,26 @@ On Android 12 and newer, Wallpaper mode uses Android dynamic colours. Older Andr
 
 The current implementation stores preferences inside each app's private storage. This is deliberate for ordinary Android compatibility. The future ROM setup contract declares the same defaults and choices so the ROM can seed consistent settings for preinstalled apps. A later ROM-level settings provider can synchronize changes globally without requiring privileged behavior on ordinary Android.
 
+
+## HSOS Launcher — Monet monochrome icon system
+
+The launcher is responsible for icon theming. Individual app APKs are not required to ship separate HSOS-specific monochrome assets.
+
+The launcher implementation:
+- Enumerates installed launcher activities using Android package visibility declarations.
+- Uses an app's adaptive-icon monochrome layer on Android 13+ when one exists.
+- Falls back to a generated monochrome mask from the app icon when the native layer is absent.
+- Applies the active Material 3 Monet primary colour as the icon tint.
+- Offers an original-colour toggle.
+- Allows per-app custom PNG, JPEG, or WebP icon imports, automatic monochromatization, and reset to the automatic icon.
+- Stores icon overrides locally on the device.
+
+Ordinary Android: the themed appearance is guaranteed only inside HSOS Launcher. Other launchers decide independently whether to use Android's themed-icon metadata.
+
+Future GSI: integrate HSOS Launcher with the platform's themed-icon configuration and expose a system-level preference where the selected Android base supports it. The ROM setup metadata enables monochrome icons by default.
+
+Future installer ISO: include the launcher and its default appearance configuration. An ISO does not itself grant privileged Android system integration; that comes from the Android system image.
+
 ## HSOS Store
 
 HSOS Store is the first-party catalogue and distribution entry point for separately installable HSOS APKs.

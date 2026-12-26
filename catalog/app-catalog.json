@@ -75,9 +75,9 @@
       "versionCode": 1,
       "minimumAndroidApi": 26,
       "tier": "core",
-      "status": "integration-shell",
+      "status": "in-development",
       "category": "Core",
-      "description": "Home screen, app drawer, folders, widgets, shortcuts, gestures, search, icon support, and wallpaper integration.",
+      "description": "Material You home screen and app drawer with Monet-tinted monochrome adaptive icons, generated monochrome fallbacks, custom icon imports, search, favourites, widgets, shortcuts, gestures, and wallpaper integration.",
       "modulePath": "apps/launcher",
       "releaseTagPattern": "hsos-launcher-v<semver>",
       "apkAssetPattern": "hsos-launcher-<version>.apk"
