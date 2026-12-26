@@ -36,6 +36,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -70,7 +71,8 @@ private data class LauncherAppEntry(
     val packageName: String,
     val className: String,
     val label: String,
-    val icon: Bitmap,
+    val originalIcon: Bitmap,
+    val monochromeIcon: Bitmap,
     val customIcon: Boolean,
 )
 
@@ -136,9 +138,8 @@ private fun appIconMask(drawable: Drawable): Bitmap {
     return monochromeMask(drawableBitmap(drawable), preserveAlphaOnly = false)
 }
 
-private fun loadCustomMask(context: Context, uri: Uri): Bitmap? = runCatching {
-    val bitmap = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) } ?: return null
-    monochromeMask(bitmap, preserveAlphaOnly = bitmap.hasAlpha())
+private fun loadCustomBitmap(context: Context, uri: Uri): Bitmap? = runCatching {
+    context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }
 }.getOrNull()
 
 private fun loadLauncherApps(context: Context): List<LauncherAppEntry> {
@@ -150,21 +151,23 @@ private fun loadLauncherApps(context: Context): List<LauncherAppEntry> {
     return resolved.mapNotNull { item ->
         val activity = item.activityInfo ?: return@mapNotNull null
         val packageName = activity.packageName
+        val drawable = runCatching { item.loadIcon(packageManager) }.getOrNull() ?: return@mapNotNull null
+        val original = drawableBitmap(drawable)
+        val nativeMask = appIconMask(drawable)
         val customUri = prefs.getString("icon:$packageName", null)?.let(Uri::parse)
-        val custom = customUri?.let { loadCustomMask(context, it) }
-        val icon = custom ?: runCatching { appIconMask(item.loadIcon(packageManager)) }.getOrNull()
-            ?: return@mapNotNull null
+        val custom = customUri?.let { loadCustomBitmap(context, it) }
         LauncherAppEntry(
             packageName = packageName,
             className = activity.name,
             label = item.loadLabel(packageManager)?.toString() ?: packageName.substringAfterLast('.'),
-            icon = icon,
+            originalIcon = custom ?: original,
+            monochromeIcon = custom?.let { monochromeMask(it, preserveAlphaOnly = it.hasAlpha()) } ?: nativeMask,
             customIcon = custom != null,
         )
     }.distinctBy { it.packageName }.sortedBy { it.label.lowercase() }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun LauncherScreen() {
     val context = LocalContext.current
@@ -281,7 +284,7 @@ fun LauncherScreen() {
                                 contentAlignment = Alignment.Center,
                             ) {
                                 androidx.compose.foundation.Image(
-                                    bitmap = app.icon.asImageBitmap(),
+                                    bitmap = (if (monochrome) app.monochromeIcon else app.originalIcon).asImageBitmap(),
                                     contentDescription = app.label,
                                     modifier = Modifier.size(48.dp),
                                     colorFilter = if (monochrome) ColorFilter.tint(MaterialTheme.colorScheme.primary) else null,
