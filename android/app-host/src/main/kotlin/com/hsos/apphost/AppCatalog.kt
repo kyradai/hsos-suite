@@ -6,6 +6,7 @@ data class AppAction(
     val kind: ActionKind,
     val mimeType: String? = null,
     val suggestedFileName: String? = null,
+    val targetUrl: String? = null,
 )
 
 enum class ActionKind {
@@ -15,6 +16,7 @@ enum class ActionKind {
     MAPS, WIFI_SETTINGS, BLUETOOTH_SETTINGS, VPN_SETTINGS, DISPLAY_SETTINGS,
     BATTERY_SETTINGS, STORAGE_SETTINGS, APP_SETTINGS, ACCESSIBILITY_SETTINGS,
     NOTIFICATION_SETTINGS, SECURITY_SETTINGS, DEVICE_SETTINGS, MAIL, INFO,
+    OPEN_URL, HOME_ASSISTANT,
 }
 
 data class AppProfile(
@@ -288,7 +290,7 @@ object AppCatalog {
             id = "sync",
             name = "HSOS Sync",
             category = "Files & Sharing",
-            description = "Optional file synchronization with user-selected endpoints.",
+            description = "Local-network-only device synchronization; no HSOS cloud account or relay is required.",
             actions = actionsFor("sync"),
             implementationNote = implementationNote("sync"),
         ),
@@ -296,7 +298,7 @@ object AppCatalog {
             id = "cloud",
             name = "HSOS Cloud",
             category = "Files & Sharing",
-            description = "Optional client for compatible cloud-storage services; no mandatory HSOS cloud.",
+            description = "Google Drive web app launcher; Google account and cloud storage are provided by Google.",
             actions = actionsFor("cloud"),
             implementationNote = implementationNote("cloud"),
         ),
@@ -328,7 +330,7 @@ object AppCatalog {
             id = "podcasts",
             name = "HSOS Podcasts",
             category = "Media",
-            description = "Podcast feeds, subscriptions, downloads, and playback.",
+            description = "YouTube Music podcast experience opened in the browser; RSS subscriptions remain in HSOS RSS.",
             actions = actionsFor("podcasts"),
             implementationNote = implementationNote("podcasts"),
         ),
@@ -376,7 +378,7 @@ object AppCatalog {
             id = "mail",
             name = "HSOS Mail",
             category = "Internet",
-            description = "Email client supporting standard, documented mail protocols and provider configurations.",
+            description = "Provider launcher for Proton Mail and Gmail, with a future native IMAP/POP3/SMTP client planned.",
             actions = actionsFor("mail"),
             implementationNote = implementationNote("mail"),
         ),
@@ -392,7 +394,7 @@ object AppCatalog {
             id = "translate",
             name = "HSOS Translate",
             category = "Internet",
-            description = "Translation with offline language packs where suitable models are available.",
+            description = "Offline-first translation using downloadable on-device models, with Google Translate as an optional online fallback.",
             actions = actionsFor("translate"),
             implementationNote = implementationNote("translate"),
         ),
@@ -408,7 +410,7 @@ object AppCatalog {
             id = "meet",
             name = "HSOS Meet",
             category = "Internet",
-            description = "Optional voice/video meetings, subject to network and service requirements.",
+            description = "Retired compatibility entry. Use HSOS Calls to open the official Google Meet web app.",
             actions = actionsFor("meet"),
             implementationNote = implementationNote("meet"),
         ),
@@ -416,7 +418,7 @@ object AppCatalog {
             id = "calls",
             name = "HSOS Calls",
             category = "Internet",
-            description = "Optional internet voice/video calling; distinct from the cellular Phone application.",
+            description = "Google Meet launcher for internet voice/video meetings; cellular calls remain in HSOS Phone.",
             actions = actionsFor("calls"),
             implementationNote = implementationNote("calls"),
         ),
@@ -664,7 +666,7 @@ object AppCatalog {
             id = "wallet",
             name = "HSOS Wallet",
             category = "Personal Tools",
-            description = "Personal cards, loyalty information, and document organization; payment functionality is not assumed.",
+            description = "Local-first personal card/document organizer alongside optional Google Wallet handoff for payments and passes.",
             actions = actionsFor("wallet"),
             implementationNote = implementationNote("wallet"),
         ),
@@ -672,7 +674,7 @@ object AppCatalog {
             id = "home",
             name = "HSOS Home",
             category = "Personal Tools",
-            description = "Smart-home client and optional integrations.",
+            description = "Connects to a user-owned Home Assistant server through its web interface.",
             actions = actionsFor("home"),
             implementationNote = implementationNote("home"),
         ),
@@ -680,7 +682,7 @@ object AppCatalog {
             id = "remote",
             name = "HSOS Remote",
             category = "Personal Tools",
-            description = "Remote desktop client using evaluated protocols.",
+            description = "RustDesk launcher; remote sessions use the official RustDesk client and its supported infrastructure.",
             actions = actionsFor("remote"),
             implementationNote = implementationNote("remote"),
         ),
@@ -707,7 +709,8 @@ private fun action(
     kind: ActionKind,
     mimeType: String? = null,
     fileName: String? = null,
-) = AppAction(title, description, kind, mimeType, fileName)
+    url: String? = null,
+) = AppAction(title, description, kind, mimeType, fileName, url)
 
 private fun actionsFor(id: String): List<AppAction> = when (id) {
     "phone" -> listOf(
@@ -750,7 +753,10 @@ private fun actionsFor(id: String): List<AppAction> = when (id) {
     "draw", "diagram" -> listOf(action("Create an SVG file", "Create an SVG document. A full vector editor is not included in this integration shell.", ActionKind.CREATE_DOCUMENT, "image/svg+xml", "New drawing.svg"))
     "paint", "photo" -> listOf(action("Choose an image", "Choose an image from Android's document provider. Editing tools are still in development.", ActionKind.PICK_IMAGE))
     "forms" -> listOf(action("Open a PDF form", "Choose a PDF or form document. Form editing depends on an installed compatible handler.", ActionKind.OPEN_DOCUMENT, "application/pdf"))
-    "calendar" -> listOf(action("Create a calendar event", "Open the installed calendar app with Android's event-insert intent.", ActionKind.CALENDAR))
+    "calendar" -> listOf(
+        action("Create an offline event", "Create an event in an available on-device Android calendar. Google sync is optional and is configured in Android account settings.", ActionKind.CALENDAR),
+        action("Open Google Calendar", "Open the official Google Calendar web app in your browser. Sign-in is handled by Google.", ActionKind.OPEN_URL, url = "https://calendar.google.com/"),
+    )
     "journal" -> listOf(action("Create a journal text file", "Create a local text entry through Android's document provider. Private in-app journal storage is still in development.", ActionKind.CREATE_DOCUMENT, "text/plain", "Journal entry.txt"))
     "scan" -> listOf(action("Capture a document", "Open an installed camera app. Page correction and OCR are still in development.", ActionKind.CAMERA))
     "reader" -> listOf(action("Open an EPUB book", "Choose an EPUB file. Full reading and library features are still in development.", ActionKind.OPEN_DOCUMENT, "application/epub+zip"))
@@ -777,11 +783,22 @@ private fun actionsFor(id: String): List<AppAction> = when (id) {
     "video" -> listOf(action("Choose a video", "Choose local video through Android's document provider. The full player is still in development.", ActionKind.PICK_VIDEO))
     "recorder" -> listOf(action("Open audio recorder", "Hand recording to an installed Android recording app. A background HSOS recorder is not included yet.", ActionKind.RECORD_AUDIO))
     "comics" -> listOf(action("Choose comic images", "Choose local comic/image files. A dedicated reader is still in development.", ActionKind.OPEN_DOCUMENT, "image/*"))
-    "mail" -> listOf(action("Compose email", "Open an installed email app using Android's mailto intent.", ActionKind.MAIL))
+    "translate" -> listOf(
+        action("Offline translation", "Offline model downloads and on-device translation are planned; no model is bundled in this build.", ActionKind.INFO),
+        action("Open Google Translate", "Use Google Translate in your browser as an online fallback.", ActionKind.OPEN_URL, url = "https://translate.google.com/"),
+    )
+    "mail" -> listOf(
+        action("Proton Mail", "Open Proton Mail on the web. For the full mobile experience, use the official Proton Mail app.", ActionKind.OPEN_URL, url = "https://mail.proton.me/"),
+        action("Gmail", "Open Gmail on the web. Gmail account sign-in and security stay with Google.", ActionKind.OPEN_URL, url = "https://mail.google.com/"),
+        action("Compose with an installed mail app", "Hand off a new message to an installed email app. Generic IMAP/POP3/SMTP account syncing is a separate HSOS Mail feature and is not implemented yet.", ActionKind.MAIL),
+    )
     "nearby" -> listOf(action("Open sharing targets", "Open Android's Sharesheet. HSOS Nearby discovery is still in development.", ActionKind.SHARE))
     "wifi" -> listOf(action("Open Wi-Fi settings", "Wi-Fi changes remain under Android's user-mediated system controls.", ActionKind.WIFI_SETTINGS))
     "bluetooth" -> listOf(action("Open Bluetooth settings", "Pairing and device access remain under Android's system controls.", ActionKind.BLUETOOTH_SETTINGS))
-    "vpn" -> listOf(action("Open VPN settings", "This opens Android's VPN settings; HSOS does not connect to a VPN provider yet.", ActionKind.VPN_SETTINGS))
+    "vpn" -> listOf(
+        action("Proton VPN", "Open the official Proton VPN Android download page. Install and sign in using the official Proton app; HSOS does not handle VPN credentials.", ActionKind.OPEN_URL, url = "https://protonvpn.com/download-android"),
+        action("Other VPN provider", "Open Android VPN settings for a provider you configure yourself.", ActionKind.VPN_SETTINGS),
+    )
     "privacy", "app-privacy" -> listOf(action("Open app permissions", "Review this app's permissions through Android settings.", ActionKind.APP_SETTINGS))
     "security" -> listOf(action("Open security settings", "Android retains responsibility for device security enforcement.", ActionKind.SECURITY_SETTINGS))
     "device" -> listOf(action("About this device", "Open Android's device information page.", ActionKind.DEVICE_SETTINGS))
@@ -792,7 +809,33 @@ private fun actionsFor(id: String): List<AppAction> = when (id) {
     "accessibility" -> listOf(action("Open accessibility settings", "Accessibility services require explicit user activation in Android.", ActionKind.ACCESSIBILITY_SETTINGS))
     "notifications" -> listOf(action("Open notification settings", "Manage notification permission and channels through Android.", ActionKind.NOTIFICATION_SETTINGS))
     "emergency-info" -> listOf(action("Open security and emergency settings", "Emergency calls and emergency services remain Android controlled.", ActionKind.SECURITY_SETTINGS))
-    "maps" -> listOf(action("Open map", "Open an installed maps/navigation target. No map provider is bundled in this first build.", ActionKind.MAPS))
+    "maps" -> listOf(
+        action("Open OpenStreetMap", "Open the OpenStreetMap website. Offline OSM map downloads and navigation remain native HSOS work in progress.", ActionKind.OPEN_URL, url = "https://www.openstreetmap.org/"),
+        action("Open Google Maps", "Open Google Maps in your browser as an online alternative.", ActionKind.OPEN_URL, url = "https://www.google.com/maps/"),
+    )
+    "calls", "meet" -> listOf(
+        action("Open Google Meet", "Launch the official Google Meet web experience in your browser. The separate HSOS Meet app is retired.", ActionKind.OPEN_URL, url = "https://meet.google.com/"),
+    )
+    "podcasts" -> listOf(
+        action("Open YouTube Music", "Open YouTube Music in your browser. Podcast availability depends on your region and Google account.", ActionKind.OPEN_URL, url = "https://music.youtube.com/"),
+    )
+    "wallet" -> listOf(
+        action("Open Google Wallet", "Open the official Google Wallet website. For NFC payments and passes, use the official Google Wallet Android app where supported.", ActionKind.OPEN_URL, url = "https://wallet.google.com/"),
+        action("HSOS local wallet", "Local card/document storage is planned. Do not store payment credentials in this preview.", ActionKind.INFO),
+    )
+    "sync" -> listOf(
+        action("Local network sync", "HSOS Sync is intended for direct local-network transfers without a cloud account. The sync engine is not implemented in this build.", ActionKind.INFO),
+    )
+    "cloud" -> listOf(
+        action("Open Google Drive", "Open the official Google Drive web app in your browser.", ActionKind.OPEN_URL, url = "https://drive.google.com/"),
+    )
+    "remote" -> listOf(
+        action("Get RustDesk", "Open the official RustDesk download page. Install the official Android app for remote-control sessions.", ActionKind.OPEN_URL, url = "https://rustdesk.com/download/"),
+    )
+    "home" -> listOf(
+        action("Connect Home Assistant", "Enter the address of your own Home Assistant server. The address stays on this device.", ActionKind.HOME_ASSISTANT),
+        action("Home Assistant website", "Open the official Home Assistant project website.", ActionKind.OPEN_URL, url = "https://www.home-assistant.io/"),
+    )
     else -> listOf(action("Feature status", implementationNote(id), ActionKind.INFO))
 }
 
@@ -801,10 +844,20 @@ private fun implementationNote(id: String): String = when (id) {
         "Security-sensitive storage and cryptography are intentionally not enabled in this first build. Do not enter real passwords, authentication secrets, or private documents here."
     "browser", "private-browser" ->
         "A dedicated browser engine, cookie isolation, and private-session controls are not included yet. This build does not claim to provide private browsing."
-    "chat", "meet", "calls", "remote", "home", "sync", "cloud" ->
-        "This feature needs a documented service or protocol configuration. No account, server, endpoint, or connection is invented or enabled."
-    "translate", "rss", "weather", "compass", "sensors", "diagnostics", "finance", "habits", "fitness", "health", "wallet", "clipboard" ->
-        "The dedicated feature is still in development. This first build does not collect or persist sensitive entries."
+    "meet" ->
+        "Retired compatibility package. Use HSOS Calls to open Google Meet in the browser."
+    "calls", "podcasts", "cloud", "vpn", "remote" ->
+        "This app opens an official third-party web service or download page. Account sign-in and service operation remain with that provider."
+    "home" ->
+        "Connects to a Home Assistant server that you own or administer. No remote endpoint or account is supplied by HSOS."
+    "sync" ->
+        "Local-network synchronization is planned; no cloud account or remote relay is used."
+    "chat" ->
+        "HSOS Chat is planned as Bluetooth LE peer discovery with encrypted store-and-forward mesh relaying. This first build does not transmit messages."
+    "mail" ->
+        "Proton Mail and Gmail are opened through their official web experiences. Native IMAP/POP3/SMTP synchronization is not implemented yet."
+    "calendar", "maps", "translate", "wallet", "rss", "weather", "compass", "sensors", "diagnostics", "finance", "habits", "fitness", "health", "clipboard" ->
+        "The selected offline-first feature is still being implemented. Online provider links are optional fallbacks."
     else ->
         "This is the first installable integration build. The dedicated HSOS feature is still in development; the action above only hands off to a supported Android system feature."
 }
