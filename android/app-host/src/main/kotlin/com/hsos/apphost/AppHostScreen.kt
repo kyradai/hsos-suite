@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.hsos.designsystem.HSOSAppearanceSettings
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -77,6 +78,7 @@ fun AppHostScreen(
                     }
                 }
             }
+            item { HSOSAppearanceSettings() }
             item {
                 Text(
                     "Quick actions",
