@@ -291,7 +291,7 @@ Only a deliberate version tag or explicitly approved release dispatch may publis
 - Verify the created release and every APK asset by querying GitHub after publication. A successful workflow alone is not proof that the assets exist.
 - Fail closed if secrets, signatures, checksums, package identity, or release assets do not match.
 
-Choose either suite-wide release tags or app-specific tags before the first release and document the scheme. The Store catalogue must refer to exact assets and versions; it must never guess a “latest.apk” URL.
+Use app-specific release tags so each app can ship independently: `hsos-<app-id>-v<semver>` (for example, `hsos-writer-v1.0.0`). Keep each app's `versionName` and monotonically increasing `versionCode` in its app manifest/build metadata. A tag builds only that app, creates its own GitHub Release page, and attaches that app's signed APK asset(s), checksum file, signing fingerprint, and release notes. The Store catalogue must refer to exact assets and versions; it must never guess a `latest.apk` URL.
 
 ### 5.3 Signing policy
 
