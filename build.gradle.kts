@@ -98,3 +98,38 @@ tasks.register("hsosSuite") {
         listOf(":apps:$id:testDebugUnitTest", ":apps:$id:lintRelease", ":apps:$id:assembleRelease")
     })
 }
+
+
+// Configure the same user-owned release identity for every Android application.
+// Local builds remain unsigned unless all signing variables are supplied.
+subprojects {
+    plugins.withId("com.android.application") {
+        val keystorePath = System.getenv("HSOS_KEYSTORE_FILE")
+        val keystorePassword = System.getenv("HSOS_KEYSTORE_PASSWORD")
+        val keyAlias = System.getenv("HSOS_KEY_ALIAS")
+        val keyPassword = System.getenv("HSOS_KEY_PASSWORD")
+
+        if (!keystorePath.isNullOrBlank() &&
+            !keystorePassword.isNullOrBlank() &&
+            !keyAlias.isNullOrBlank() &&
+            !keyPassword.isNullOrBlank()
+        ) {
+            extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
+                signingConfigs {
+                    create("hsosRelease") {
+                        storeFile = file(keystorePath)
+                        storeType = "JKS"
+                        storePassword = keystorePassword
+                        this.keyAlias = keyAlias
+                        this.keyPassword = keyPassword
+                    }
+                }
+                buildTypes {
+                    getByName("release") {
+                        signingConfig = signingConfigs.getByName("hsosRelease")
+                    }
+                }
+            }
+        }
+    }
+}
