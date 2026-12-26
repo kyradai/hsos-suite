@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "catalogVersion": 4,
+  "catalogVersion": 5,
   "distribution": {
     "repository": "kyradai/hsos-suite",
     "releaseAssetsOnly": true,
@@ -332,7 +332,7 @@
       "tier": "productivity",
       "status": "integration-shell",
       "category": "Productivity",
-      "description": "Events, calendar views, reminders, and Android Calendar Provider integration.",
+      "description": "Offline-first calendar using on-device Android calendar storage, with optional Google Calendar web access and Android account sync.",
       "modulePath": "apps/calendar",
       "releaseTagPattern": "hsos-calendar-v<semver>",
       "apkAssetPattern": "hsos-calendar-<version>.apk"
@@ -512,7 +512,7 @@
       "tier": "files",
       "status": "integration-shell",
       "category": "Files",
-      "description": "Optional file synchronization with user-selected endpoints.",
+      "description": "Local-network-only device synchronization; no HSOS cloud account or relay is required.",
       "modulePath": "apps/sync",
       "releaseTagPattern": "hsos-sync-v<semver>",
       "apkAssetPattern": "hsos-sync-<version>.apk"
@@ -527,7 +527,7 @@
       "tier": "files",
       "status": "integration-shell",
       "category": "Files",
-      "description": "Optional client for compatible cloud-storage services; no mandatory HSOS cloud.",
+      "description": "Google Drive web app launcher; Google account and cloud storage are provided by Google.",
       "modulePath": "apps/cloud",
       "releaseTagPattern": "hsos-cloud-v<semver>",
       "apkAssetPattern": "hsos-cloud-<version>.apk"
@@ -587,7 +587,7 @@
       "tier": "media",
       "status": "integration-shell",
       "category": "Media",
-      "description": "Podcast feeds, subscriptions, downloads, and playback.",
+      "description": "YouTube Music podcast experience opened in the browser; RSS subscriptions remain in HSOS RSS.",
       "modulePath": "apps/podcasts",
       "releaseTagPattern": "hsos-podcasts-v<semver>",
       "apkAssetPattern": "hsos-podcasts-<version>.apk"
@@ -677,7 +677,7 @@
       "tier": "internet",
       "status": "integration-shell",
       "category": "Communication",
-      "description": "Email client supporting standard, documented mail protocols and provider configurations.",
+      "description": "Provider launcher for Proton Mail and Gmail, with a future native IMAP/POP3/SMTP client planned.",
       "modulePath": "apps/mail",
       "releaseTagPattern": "hsos-mail-v<semver>",
       "apkAssetPattern": "hsos-mail-<version>.apk"
@@ -707,7 +707,7 @@
       "tier": "internet",
       "status": "integration-shell",
       "category": "Internet",
-      "description": "Translation with offline language packs where suitable models are available.",
+      "description": "Offline-first translation using downloadable on-device models, with Google Translate as an optional online fallback.",
       "modulePath": "apps/translate",
       "releaseTagPattern": "hsos-translate-v<semver>",
       "apkAssetPattern": "hsos-translate-<version>.apk"
@@ -722,7 +722,7 @@
       "tier": "internet",
       "status": "integration-shell",
       "category": "Communication",
-      "description": "Optional internet messaging using documented, interoperable protocols.",
+      "description": "Bluetooth LE peer discovery with encrypted store-and-forward mesh relaying is the target architecture; message transport is not yet implemented.",
       "modulePath": "apps/chat",
       "releaseTagPattern": "hsos-chat-v<semver>",
       "apkAssetPattern": "hsos-chat-<version>.apk"
@@ -735,9 +735,9 @@
       "versionCode": 1,
       "minimumAndroidApi": 26,
       "tier": "internet",
-      "status": "integration-shell",
+      "status": "retired",
       "category": "Communication",
-      "description": "Optional voice/video meetings, subject to network and service requirements.",
+      "description": "Retired compatibility entry. Use HSOS Calls to open the official Google Meet web app.",
       "modulePath": "apps/meet",
       "releaseTagPattern": "hsos-meet-v<semver>",
       "apkAssetPattern": "hsos-meet-<version>.apk"
@@ -752,7 +752,7 @@
       "tier": "internet",
       "status": "integration-shell",
       "category": "Communication",
-      "description": "Optional internet voice/video calling; distinct from the cellular Phone application.",
+      "description": "Google Meet launcher for internet voice/video meetings; cellular calls remain in HSOS Phone.",
       "modulePath": "apps/calls",
       "releaseTagPattern": "hsos-calls-v<semver>",
       "apkAssetPattern": "hsos-calls-<version>.apk"
@@ -827,7 +827,7 @@
       "tier": "internet",
       "status": "integration-shell",
       "category": "Connectivity",
-      "description": "VPN client integration through Android VpnService; connection requires user approval.",
+      "description": "Proton VPN official app handoff plus Android settings for other user-configured VPN providers.",
       "modulePath": "apps/vpn",
       "releaseTagPattern": "hsos-vpn-v<semver>",
       "apkAssetPattern": "hsos-vpn-<version>.apk"
@@ -1112,7 +1112,7 @@
       "tier": "personal",
       "status": "integration-shell",
       "category": "Personal",
-      "description": "Maps and navigation, with offline map support where licensing and data sources permit.",
+      "description": "Offline OpenStreetMap maps and navigation are the native target; OpenStreetMap and Google Maps websites are online fallbacks.",
       "modulePath": "apps/maps",
       "releaseTagPattern": "hsos-maps-v<semver>",
       "apkAssetPattern": "hsos-maps-<version>.apk"
@@ -1217,7 +1217,7 @@
       "tier": "personal",
       "status": "integration-shell",
       "category": "Personal",
-      "description": "Personal cards, loyalty information, and document organization; payment functionality is not assumed.",
+      "description": "Local-first personal card/document organizer alongside optional Google Wallet handoff for payments and passes.",
       "modulePath": "apps/wallet",
       "releaseTagPattern": "hsos-wallet-v<semver>",
       "apkAssetPattern": "hsos-wallet-<version>.apk"
@@ -1232,7 +1232,7 @@
       "tier": "personal",
       "status": "integration-shell",
       "category": "Personal",
-      "description": "Smart-home client and optional integrations.",
+      "description": "Connects to a user-owned Home Assistant server through its web interface.",
       "modulePath": "apps/home",
       "releaseTagPattern": "hsos-home-v<semver>",
       "apkAssetPattern": "hsos-home-<version>.apk"
@@ -1247,7 +1247,7 @@
       "tier": "personal",
       "status": "integration-shell",
       "category": "Personal",
-      "description": "Remote desktop client using evaluated protocols.",
+      "description": "RustDesk launcher; remote sessions use the official RustDesk client and its supported infrastructure.",
       "modulePath": "apps/remote",
       "releaseTagPattern": "hsos-remote-v<semver>",
       "apkAssetPattern": "hsos-remote-<version>.apk"
