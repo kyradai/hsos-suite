@@ -50,7 +50,7 @@ private data class WeatherSnapshot(
 
 private object PublicWeatherService {
     private const val PREFS = "hsos_weather_cache"
-    private const val KEY = "snapshot"
+    private fun cacheKey(city: String) = "snapshot_" + city.trim().lowercase()
 
     suspend fun load(context: Context, city: String): Pair<WeatherSnapshot, Boolean> =
         withContext(Dispatchers.IO) {
@@ -85,10 +85,10 @@ private object PublicWeatherService {
                     days, System.currentTimeMillis(),
                 )
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                    .putString(KEY, encode(snapshot)).apply()
+                    .putString(cacheKey(city), encode(snapshot)).apply()
                 snapshot to false
             } catch (failure: Exception) {
-                val saved = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+                val saved = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(cacheKey(city), null)
                 val cached = saved?.let(::decode)
                 if (cached != null) cached to true else throw failure
             }
