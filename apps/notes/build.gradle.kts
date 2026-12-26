@@ -2,10 +2,13 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
 }
-
 android {
     namespace = "com.hsos.notes"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 0
+        }
+    }
     defaultConfig {
         applicationId = "com.hsos.notes"
         minSdk = 26
@@ -20,7 +23,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
-
 dependencies {
     implementation(project(":android:design-system"))
     val composeBom = platform("androidx.compose:compose-bom:2026.12.00")

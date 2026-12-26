@@ -4,7 +4,11 @@ plugins {
 }
 android {
     namespace = "com.hsos.designsystem"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 0
+        }
+    }
     defaultConfig { minSdk = 26 }
     buildFeatures { compose = true }
     compileOptions {

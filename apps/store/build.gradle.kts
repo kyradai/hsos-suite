@@ -4,7 +4,11 @@ plugins {
 }
 android {
     namespace = "com.hsos.store"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 0
+        }
+    }
     defaultConfig {
         applicationId = "com.hsos.store"
         minSdk = 26

@@ -1,7 +1,11 @@
 plugins { id("com.android.library") }
 android {
     namespace = "com.hsos.core"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 0
+        }
+    }
     defaultConfig { minSdk = 26 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
