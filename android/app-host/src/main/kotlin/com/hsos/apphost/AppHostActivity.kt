@@ -28,7 +28,11 @@ class AppHostActivity : ComponentActivity() {
         }
         setContent {
             HSOSTheme {
-                AppHostScreen(profile = profile, onAction = ::runAction)
+                if (profile.id == "weather") {
+                    WeatherScreen()
+                } else {
+                    AppHostScreen(profile = profile, onAction = ::runAction)
+                }
             }
         }
     }
