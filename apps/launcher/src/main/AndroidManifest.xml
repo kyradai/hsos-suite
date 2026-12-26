@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <queries>
+  <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+ </queries>
  <application android:allowBackup="false" android:label="HSOS Launcher" android:supportsRtl="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
   <meta-data android:name="com.hsos.APP_ID" android:value="launcher" />
   <activity android:name="com.hsos.apphost.AppHostActivity" android:exported="true">
-   <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+   <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /><category android:name="android.intent.category.HOME" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
   </activity>
  </application>
 </manifest>

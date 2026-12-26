@@ -28,6 +28,7 @@ class AppHostActivity : ComponentActivity() {
         setContent {
             HSOSTheme {
                 when (profile.id) {
+                    "launcher" -> LauncherScreen()
                     "weather" -> WeatherScreen()
                     "calendar" -> OfflineCalendarScreen()
                     "device", "storage", "battery", "sensors", "compass", "display" -> DeviceToolsScreen(profile.id)
