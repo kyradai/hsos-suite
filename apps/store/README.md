@@ -1,17 +1,24 @@
 # HSOS Store
 
-HSOS Store is the independent catalogue and app installation centre for HSOS Suite.
+HSOS Store is the Material 3 catalogue and discovery centre for HSOS Suite.
 
-## Current preview scope
+## Catalogue
 
-- Browse the initial HSOS app catalogue.
-- Search by app name and description.
-- Filter by app family.
-- Display development/availability status.
-- Uses the shared HSOS Material 3 design system and Android dynamic colours.
+- Browse, search and filter the 83 HSOS app entries.
+- Check the latest public GitHub Release when the Store opens, and manually refresh.
+- Download the matching signed APK asset from the latest release page.
+- Browse official web services (Proton Mail, Gmail, Google Calendar, Drive, Meet, YouTube Music, Google Maps, OpenStreetMap and Google Translate).
+- Aurora Store appears as an external app-store source. If installed, HSOS Store opens it; otherwise it opens Aurora's official website.
+- Web-app entries open their official websites. If a site and browser support PWA installation, users can use the browser's Install app / Add to Home screen command. HSOS Store does not falsely promise that every website is installable.
 
-## Installer status
+## Release updates and installation
 
-The install button is intentionally unavailable until a signed, versioned app release and trusted public catalogue entry exist. The production installer must verify HTTPS, package ID, version, SHA-256, and expected signing-certificate fingerprint before handing the package to Android's PackageInstaller. Android's own confirmation UI remains mandatory on standard Android devices.
+The Store reads the public, unauthenticated GitHub Releases API for `kyradai/hsos-suite`. No personal access token or signing secret is embedded in the APK. APKs are fetched from HTTPS GitHub release assets. Android's package installer remains responsible for user confirmation and enforcing signing-certificate compatibility when updating an installed package.
 
-Do not embed GitHub personal access tokens or signing secrets in this app. The repository is currently private; the Store needs a public read-only release/catalogue endpoint or a separately approved authenticated distribution service before remote installs can work for ordinary users.
+A release existing does not mean every app feature is complete. Each HSOS app's catalogue status remains visible, and integration shells are not presented as finished applications.
+
+## Limitations
+
+- Android does not allow one app to silently install another app on ordinary devices. Users must confirm installation, and may need to allow installs from the chosen source.
+- PWA installation is browser-managed and only offered for websites that meet the browser's installability criteria.
+- Aurora Store is a separate project; its availability and policies are outside HSOS control.

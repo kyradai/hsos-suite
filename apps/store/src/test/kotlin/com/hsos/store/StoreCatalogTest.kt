@@ -24,6 +24,19 @@ class StoreCatalogTest {
  @Test fun integrationShellsAreNotShownAsInstallable() {
   val phone=initialCatalog.single { it.id=="phone" }; assertEquals(AppAvailability.INTEGRATION_SHELL,phone.availability); assertTrue(phone.isEssential)
  }
+ @Test fun webCatalogueHasUniqueIdsAndAuroraStore() {
+  val ids=initialWebCatalog.map { it.id }
+  assertEquals(ids.size, ids.toSet().size)
+  assertTrue(initialWebCatalog.any { it.id=="aurora-store" && it.packageName=="com.aurora.store" })
+ }
+ @Test fun webCatalogueIncludesChosenExternalServices() {
+  val ids=initialWebCatalog.map { it.id }.toSet()
+  assertTrue(ids.containsAll(setOf("proton-mail-web","gmail-web","calendar-web","drive-web","meet-web","youtube-music-web","maps-web","osm-web")))
+ }
+ @Test fun webCatalogueSearchAndCategoryFilteringWork() {
+  assertEquals(listOf("proton-mail-web"),filterWebCatalog(initialWebCatalog,"proton",null).map { it.id })
+  assertTrue(filterWebCatalog(initialWebCatalog,"","External stores").all { it.type==StoreWebEntryType.EXTERNAL_STORE })
+ }
  @Test fun releaseAssetsUseTheNamesPublishedByTheBuildWorkflow() {
   assertEquals("phone-release.apk",StoreRelease.assetFileName("phone"))
   assertEquals("store-release.apk",StoreRelease.assetFileName("store"))

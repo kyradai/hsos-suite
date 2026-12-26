@@ -58,8 +58,10 @@ fun StoreScreen() {
     var releaseError by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val categories = listOf("All", "Core", "Communication", "Office", "Productivity", "Files", "Sharing", "Media", "Internet", "Connectivity", "Privacy", "Device", "Personal")
-    val visibleApps = filterCatalog(initialCatalog, search, selectedCategory)
+    val categories = listOf("All", "Core", "Communication", "Office", "Productivity", "Files", "Sharing", "Media", "Internet", "Connectivity", "Privacy", "Device", "Personal", "Web apps", "External stores")
+    val showNativeApps = selectedCategory != "Web apps" && selectedCategory != "External stores"
+    val visibleApps = if (showNativeApps) filterCatalog(initialCatalog, search, selectedCategory) else emptyList()
+    val visibleWebApps = filterWebCatalog(initialWebCatalog, search, selectedCategory)
 
     fun checkForUpdates() {
         loading = true
@@ -132,41 +134,13 @@ fun StoreScreen() {
                     }
                 }
             }
-            Card(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Aurora Store", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer)
-                        Text(
-                            "Optional external app source. Aurora Store is maintained separately from HSOS.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        )
-                    }
-                    Button(onClick = {
-                        val launchIntent = context.packageManager.getLaunchIntentForPackage("com.aurora.store")
-                        if (launchIntent != null) context.startActivity(launchIntent)
-                        else context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://auroraoss.com/")))
-                    }) {
-                        Text(if (context.packageManager.getLaunchIntentForPackage("com.aurora.store") != null) "Open" else "Get")
-                    }
-                }
-            }
             HSOSAppearanceSettings()
             OutlinedTextField(
                 value = search,
                 onValueChange = { search = it },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 singleLine = true,
-                label = { Text("Search HSOS apps") },
+                label = { Text("Search apps and web apps") },
                 shape = RoundedCornerShape(24.dp),
             )
             LazyRow(
@@ -193,8 +167,20 @@ fun StoreScreen() {
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                items(visibleApps, key = { it.id }) { app ->
-                    StoreAppCard(app, release?.downloadUrlFor(app.id))
+                if (visibleApps.isNotEmpty()) {
+                    item { Text("HSOS apps", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                    items(visibleApps, key = { "hsos-${it.id}" }) { app ->
+                        StoreAppCard(app, release?.downloadUrlFor(app.id))
+                    }
+                }
+                if (visibleWebApps.isNotEmpty()) {
+                    item { Text(if (selectedCategory == "External stores") "External app stores" else "Web apps and services", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
+                    items(visibleWebApps, key = { "web-${it.id}" }) { entry ->
+                        StoreWebEntryCard(entry)
+                    }
+                }
+                if (visibleApps.isEmpty() && visibleWebApps.isEmpty()) {
+                    item { Text("No apps match this search.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
         }
