@@ -1,0 +1,13 @@
+{
+  "id": "notes",
+  "name": "HSOS Notes",
+  "packageName": "com.hsos.notes",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "productivity-essentials",
+  "status": "in-development",
+  "releaseTagPattern": "hsos-notes-v<semver>",
+  "apkAssetPattern": "hsos-notes-<version>.apk",
+  "description": "Offline-first notes stored locally on the device."
+}

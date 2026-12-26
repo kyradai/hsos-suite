@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 1,
+  "catalogVersion": 2,
   "apps": [
     {"id":"store","name":"HSOS Store","packageName":"com.hsos.store","versionName":"0.1.0","versionCode":1,"tier":"core","status":"preview"},
     {"id":"phone","name":"HSOS Phone","packageName":"com.hsos.phone","tier":"core","status":"planned"},
@@ -8,11 +8,12 @@
     {"id":"contacts","name":"HSOS Contacts","packageName":"com.hsos.contacts","tier":"core","status":"planned"},
     {"id":"share","name":"HSOS Share","packageName":"com.hsos.share","tier":"core","status":"in-development"},
     {"id":"files","name":"HSOS Files","packageName":"com.hsos.files","tier":"core","status":"planned"},
+    {"id":"calculator","name":"HSOS Calculator","packageName":"com.hsos.calculator","versionName":"0.1.0","versionCode":1,"tier":"core","status":"in-development"},
     {"id":"writer","name":"HSOS Writer","packageName":"com.hsos.writer","tier":"office-essentials","status":"planned"},
     {"id":"sheets","name":"HSOS Sheets","packageName":"com.hsos.sheets","tier":"office-essentials","status":"planned"},
     {"id":"slides","name":"HSOS Slides","packageName":"com.hsos.slides","tier":"office-essentials","status":"planned"},
     {"id":"pdf","name":"HSOS PDF","packageName":"com.hsos.pdf","tier":"office-essentials","status":"planned"},
-    {"id":"notes","name":"HSOS Notes","packageName":"com.hsos.notes","tier":"productivity-essentials","status":"planned"},
+    {"id":"notes","name":"HSOS Notes","packageName":"com.hsos.notes","versionName":"0.1.0","versionCode":1,"tier":"productivity-essentials","status":"in-development"},
     {"id":"calendar","name":"HSOS Calendar","packageName":"com.hsos.calendar","tier":"productivity-essentials","status":"planned"},
     {"id":"tasks","name":"HSOS Tasks","packageName":"com.hsos.tasks","tier":"productivity-essentials","status":"planned"},
     {"id":"draw","name":"HSOS Draw","packageName":"com.hsos.draw","tier":"optional","status":"planned"},

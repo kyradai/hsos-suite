@@ -4,4 +4,10 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "HSOSSuite"
-include(":android:core", ":android:design-system", ":apps:store")
+include(
+    ":android:core",
+    ":android:design-system",
+    ":apps:store",
+    ":apps:calculator",
+    ":apps:notes",
+)
