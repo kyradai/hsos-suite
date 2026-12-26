@@ -13,13 +13,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -31,7 +38,11 @@ import com.hsos.designsystem.HSOSAppearanceSettings
 fun AppHostScreen(
     profile: AppProfile,
     onAction: (AppAction) -> Unit,
+    initialHomeAssistantUrl: String? = null,
 ) {
+    var selectedHomeAssistantAction by remember { mutableStateOf<AppAction?>(null) }
+    var homeAssistantUrl by remember { mutableStateOf(initialHomeAssistantUrl ?: "http://homeassistant.local:8123") }
+    var homeAssistantError by remember { mutableStateOf<String?>(null) }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -88,7 +99,12 @@ fun AppHostScreen(
             }
             items(profile.actions) { action ->
                 Card(
-                    modifier = Modifier.fillMaxWidth().clickable { onAction(action) },
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        if (action.kind == ActionKind.HOME_ASSISTANT) {
+                            selectedHomeAssistantAction = action
+                            homeAssistantError = null
+                        } else onAction(action)
+                    },
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -127,4 +143,40 @@ fun AppHostScreen(
             }
         }
     }
+    selectedHomeAssistantAction?.let { action ->
+        AlertDialog(
+            onDismissRequest = { selectedHomeAssistantAction = null },
+            title = { Text("Home Assistant server") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Enter the address of your own Home Assistant instance.")
+                    OutlinedTextField(
+                        value = homeAssistantUrl,
+                        onValueChange = { homeAssistantUrl = it; homeAssistantError = null },
+                        singleLine = true,
+                        label = { Text("Server URL") },
+                        placeholder = { Text("http://homeassistant.local:8123") },
+                        isError = homeAssistantError != null,
+                    )
+                    homeAssistantError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val raw = homeAssistantUrl.trim().trimEnd('/')
+                    val uri = runCatching { android.net.Uri.parse(raw) }.getOrNull()
+                    if (uri == null || uri.host.isNullOrBlank() || uri.scheme !in setOf("http", "https")) {
+                        homeAssistantError = "Enter a valid http:// or https:// server address."
+                    } else {
+                        onAction(action.copy(targetUrl = raw))
+                        selectedHomeAssistantAction = null
+                    }
+                }) { Text("Save and open") }
+            },
+            dismissButton = {
+                TextButton(onClick = { selectedHomeAssistantAction = null }) { Text("Cancel") }
+            },
+        )
+    }
+
 }
