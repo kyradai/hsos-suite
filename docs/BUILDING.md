@@ -5,7 +5,7 @@
 - JDK 17.
 - Gradle 9.5.0.
 - Android Gradle Plugin 9.3.0.
-- Android SDK platform 37 and Build Tools 36.0.0.
+- Android SDK platform 36 and Build Tools 36.0.0.
 - Kotlin built-in support from AGP 9.3; Compose compiler plugin 2.2.10.
 - Compose BOM 2026.12.00.
 - Rust stable with the 2024 edition.
@@ -14,7 +14,7 @@ Versions are pinned in the build files and Rust toolchain file. Review official 
 
 ## Build HSOS Store
 
-Install JDK 17, Android SDK platform 37, Build Tools 36.0.0, and Gradle 9.5.0, then run:
+Install JDK 17, Android SDK platform 36, Build Tools 36.0.0, and Gradle 9.5.0, then run:
 
     gradle :apps:store:testReleaseUnitTest
     gradle :apps:store:lintRelease
