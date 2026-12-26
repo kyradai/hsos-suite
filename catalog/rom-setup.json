@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "future-rom-integration-contract",
+  "note": "Metadata contract only. This file does not build, flash, or configure an HSOS custom GSI.",
+  "setup": {
+    "appearance": {
+      "designSystem": "HSOS Material 3",
+      "defaultThemeMode": "system",
+      "defaultPalette": "dynamic",
+      "themeModes": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "palettes": [
+        "dynamic",
+        "blue",
+        "green",
+        "purple",
+        "orange",
+        "monochrome"
+      ],
+      "dynamicColorSource": "Android Monet wallpaper colors when supported"
+    },
+    "appSelection": {
+      "required": [
+        "store",
+        "setup",
+        "settings"
+      ],
+      "recommended": [
+        "phone",
+        "messages",
+        "contacts",
+        "launcher",
+        "keyboard",
+        "camera",
+        "clock",
+        "calculator",
+        "files"
+      ],
+      "optional": "All other catalog applications are user-selectable during future ROM setup.",
+      "installSource": "HSOS Store signed release catalogue"
+    },
+    "externalSources": [
+      {
+        "id": "aurora-store",
+        "name": "Aurora Store",
+        "kind": "external-app",
+        "packageName": "com.aurora.store",
+        "fallbackUrl": "https://auroraoss.com/",
+        "optional": true,
+        "maintainedBy": "AuroraOSS"
+      }
+    ]
+  }
+}
