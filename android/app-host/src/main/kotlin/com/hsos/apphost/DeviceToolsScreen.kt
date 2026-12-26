@@ -119,7 +119,6 @@ fun DeviceToolsScreen(appId: String) {
                 ToolFact("Density", displayMetrics.densityDpi.toString() + " dpi"),
                 ToolFact("Scale", String.format(Locale.getDefault(), "%.2fx", displayMetrics.density)),
                 ToolFact("Font scale", String.format(Locale.getDefault(), "%.2fx", displayMetrics.scaledDensity / displayMetrics.density)),
-                ToolFact("Refresh rate", runCatching { context.display?.refreshRate?.let { String.format(Locale.getDefault(), "%.0f Hz", it) } ?: "Unavailable" }.getOrDefault("Unavailable")),
             )
             "sensors" -> sensorManager.getSensorList(Sensor.TYPE_ALL).map { sensor ->
                 ToolFact(sensor.name, listOf(sensor.vendor, "Version " + sensor.version, if (sensor.isWakeUpSensor) "Wake-up" else "Non-wake-up").joinToString(" · "))
