@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: hsos-ci-main
+  group: hsos-ci-main-v2
   cancel-in-progress: true
 jobs:
   rust:
