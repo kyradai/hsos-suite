@@ -14,7 +14,7 @@ class StoreCatalogTest {
  }
  @Test fun emptySearchReturnsWholeCatalog() { assertEquals(initialCatalog.size,filterCatalog(initialCatalog,"  ",null).size) }
  @Test fun fullCatalogueContainsEveryApplication() {
-  assertEquals(84,initialCatalog.size); assertTrue(initialCatalog.any { it.id=="phone" })
+  assertEquals(83,initialCatalog.size); assertTrue(initialCatalog.any { it.id=="phone" }); assertTrue(initialCatalog.none { it.id=="meet" })
   assertTrue(initialCatalog.any { it.id=="private-browser" }); assertTrue(initialCatalog.any { it.id=="clipboard" })
  }
  @Test fun integrationShellsAreNotShownAsInstallable() {
