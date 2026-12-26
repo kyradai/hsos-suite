@@ -1,0 +1,13 @@
+{
+  "id": "store",
+  "name": "HSOS Store",
+  "packageName": "com.hsos.store",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "core",
+  "status": "preview",
+  "releaseTagPattern": "hsos-store-v<semver>",
+  "apkAssetPattern": "hsos-store-<version>.apk",
+  "description": "Discover and install optional HSOS Suite applications."
+}

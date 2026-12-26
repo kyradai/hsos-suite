@@ -1,8 +1,0 @@
-[package]
-name = "hsos-core"
-version = "0.1.0"
-edition = "2024"
-license = "Apache-2.0"
-description = "Shared, platform-independent foundations for HSOS applications"
-[lib]
-path = "src/lib.rs"
