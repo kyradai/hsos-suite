@@ -1,0 +1,13 @@
+{
+  "id": "browser",
+  "name": "HSOS Browser",
+  "packageName": "com.hsos.browser",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Web browsing, tabs, bookmarks, downloads, privacy controls, and optional private browsing.",
+  "releaseTagPattern": "hsos-browser-v<semver>",
+  "apkAssetPattern": "hsos-browser-<version>.apk"
+}

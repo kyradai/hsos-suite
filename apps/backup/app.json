@@ -1,0 +1,13 @@
+{
+  "id": "backup",
+  "name": "HSOS Backup",
+  "packageName": "com.hsos.backup",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "User-controlled local and optional encrypted backups.",
+  "releaseTagPattern": "hsos-backup-v<semver>",
+  "apkAssetPattern": "hsos-backup-<version>.apk"
+}

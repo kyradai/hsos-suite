@@ -1,0 +1,13 @@
+{
+  "id": "audio",
+  "name": "HSOS Audio",
+  "packageName": "com.hsos.audio",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Audio library utilities and evaluated audio processing/conversion features.",
+  "releaseTagPattern": "hsos-audio-v<semver>",
+  "apkAssetPattern": "hsos-audio-<version>.apk"
+}

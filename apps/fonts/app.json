@@ -1,0 +1,13 @@
+{
+  "id": "fonts",
+  "name": "HSOS Fonts",
+  "packageName": "com.hsos.fonts",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Font discovery and document typography support, within Android's installation restrictions.",
+  "releaseTagPattern": "hsos-fonts-v<semver>",
+  "apkAssetPattern": "hsos-fonts-<version>.apk"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "device",
+  "name": "HSOS Device",
+  "packageName": "com.hsos.device",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Device model, Android version, hardware and software information exposed by the platform.",
+  "releaseTagPattern": "hsos-device-v<semver>",
+  "apkAssetPattern": "hsos-device-<version>.apk"
+}

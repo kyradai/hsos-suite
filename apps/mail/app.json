@@ -1,0 +1,13 @@
+{
+  "id": "mail",
+  "name": "HSOS Mail",
+  "packageName": "com.hsos.mail",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Email client supporting standard, documented mail protocols and provider configurations.",
+  "releaseTagPattern": "hsos-mail-v<semver>",
+  "apkAssetPattern": "hsos-mail-<version>.apk"
+}

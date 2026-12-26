@@ -6,7 +6,7 @@ HSOS Suite is a family of independent Android applications intended to replace a
 
 > **Project boundary:** HSOS Suite is an Android application ecosystem. It is not HomeServer OS, a Linux distribution, an Android ROM, or a server-management platform. A future HSOS Android ROM is a separate platform project that may preinstall and integrate HSOS Suite applications.
 
-**Status:** Initial implementation foundation in progress. The repository now contains the Android/Rust workspace foundation and an HSOS Store catalogue preview. The Store installer and all other catalogue applications remain unimplemented until their own security, implementation, and test milestones are completed. No application, feature, benchmark, compatibility level, or release should be described as complete until it has been implemented and verified.
+**Status:** The repository contains individual Android APK targets for the full 84-app catalogue. Calculator, Notes, and Tasks have initial app-specific functionality. The other catalogue apps currently use a shared Android integration shell: supported system flows are available, while their dedicated editors, services, protocol clients, and security-sensitive features remain in development. A single `gradle hsosSuite` task tests, lints, and assembles every app. No app is described as feature-complete merely because its APK builds.
 
 ---
 

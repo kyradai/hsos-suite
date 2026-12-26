@@ -1,0 +1,13 @@
+{
+  "id": "downloads",
+  "name": "HSOS Downloads",
+  "packageName": "com.hsos.downloads",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Download history and downloaded-file organization; may initially be a Files feature rather than a separate APK.",
+  "releaseTagPattern": "hsos-downloads-v<semver>",
+  "apkAssetPattern": "hsos-downloads-<version>.apk"
+}

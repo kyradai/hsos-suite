@@ -1,0 +1,13 @@
+{
+  "id": "encrypt",
+  "name": "HSOS Encrypt",
+  "packageName": "com.hsos.encrypt",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "File encryption and decryption using reviewed cryptographic libraries and formats.",
+  "releaseTagPattern": "hsos-encrypt-v<semver>",
+  "apkAssetPattern": "hsos-encrypt-<version>.apk"
+}

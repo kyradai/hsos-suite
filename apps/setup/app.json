@@ -1,0 +1,13 @@
+{
+  "id": "setup",
+  "name": "HSOS Setup",
+  "packageName": "com.hsos.setup",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "core",
+  "status": "integration-shell",
+  "description": "First-run setup for HSOS applications; a future ROM may provide a separate system setup wizard.",
+  "releaseTagPattern": "hsos-setup-v<semver>",
+  "apkAssetPattern": "hsos-setup-<version>.apk"
+}

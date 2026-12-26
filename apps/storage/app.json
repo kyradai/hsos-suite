@@ -1,0 +1,13 @@
+{
+  "id": "storage",
+  "name": "HSOS Storage",
+  "packageName": "com.hsos.storage",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Storage usage overview and user-accessible cleanup guidance.",
+  "releaseTagPattern": "hsos-storage-v<semver>",
+  "apkAssetPattern": "hsos-storage-<version>.apk"
+}

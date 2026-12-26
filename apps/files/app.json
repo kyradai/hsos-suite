@@ -1,0 +1,13 @@
+{
+  "id": "files",
+  "name": "HSOS Files",
+  "packageName": "com.hsos.files",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "File browsing, folders, search, file operations, SAF integration, and storage locations.",
+  "releaseTagPattern": "hsos-files-v<semver>",
+  "apkAssetPattern": "hsos-files-<version>.apk"
+}

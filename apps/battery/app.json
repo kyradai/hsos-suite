@@ -1,0 +1,13 @@
+{
+  "id": "battery",
+  "name": "HSOS Battery",
+  "packageName": "com.hsos.battery",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Battery status, supported usage information, and battery-setting shortcuts.",
+  "releaseTagPattern": "hsos-battery-v<semver>",
+  "apkAssetPattern": "hsos-battery-<version>.apk"
+}

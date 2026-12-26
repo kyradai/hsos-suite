@@ -1,0 +1,13 @@
+{
+  "id": "writer",
+  "name": "HSOS Writer",
+  "packageName": "com.hsos.writer",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Word-processor for rich text, pages, styles, tables, images, headers/footers, references, templates, and document export.",
+  "releaseTagPattern": "hsos-writer-v<semver>",
+  "apkAssetPattern": "hsos-writer-<version>.apk"
+}

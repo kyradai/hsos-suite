@@ -1,0 +1,13 @@
+{
+  "id": "draw",
+  "name": "HSOS Draw",
+  "packageName": "com.hsos.draw",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Vector drawing, diagrams, shapes, and illustration.",
+  "releaseTagPattern": "hsos-draw-v<semver>",
+  "apkAssetPattern": "hsos-draw-<version>.apk"
+}

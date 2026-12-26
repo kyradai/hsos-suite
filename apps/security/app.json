@@ -1,0 +1,13 @@
+{
+  "id": "security",
+  "name": "HSOS Security",
+  "packageName": "com.hsos.security",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Local security checks and actionable guidance; must not claim to replace Android's security enforcement.",
+  "releaseTagPattern": "hsos-security-v<semver>",
+  "apkAssetPattern": "hsos-security-<version>.apk"
+}

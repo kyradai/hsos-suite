@@ -1,0 +1,13 @@
+{
+  "id": "vault",
+  "name": "HSOS Vault",
+  "packageName": "com.hsos.vault",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Password manager with protected local storage and secure import/export.",
+  "releaseTagPattern": "hsos-vault-v<semver>",
+  "apkAssetPattern": "hsos-vault-<version>.apk"
+}

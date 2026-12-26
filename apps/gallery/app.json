@@ -1,0 +1,13 @@
+{
+  "id": "gallery",
+  "name": "HSOS Gallery",
+  "packageName": "com.hsos.gallery",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Photo and video library, albums, favorites, metadata, and MediaStore integration.",
+  "releaseTagPattern": "hsos-gallery-v<semver>",
+  "apkAssetPattern": "hsos-gallery-<version>.apk"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sensors",
+  "name": "HSOS Sensors",
+  "packageName": "com.hsos.sensors",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Information from sensors available to the application.",
+  "releaseTagPattern": "hsos-sensors-v<semver>",
+  "apkAssetPattern": "hsos-sensors-<version>.apk"
+}

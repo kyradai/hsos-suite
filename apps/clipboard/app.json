@@ -1,0 +1,13 @@
+{
+  "id": "clipboard",
+  "name": "HSOS Clipboard",
+  "packageName": "com.hsos.clipboard",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Clipboard helpers; background clipboard history is limited by Android privacy restrictions.",
+  "releaseTagPattern": "hsos-clipboard-v<semver>",
+  "apkAssetPattern": "hsos-clipboard-<version>.apk"
+}

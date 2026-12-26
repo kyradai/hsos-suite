@@ -1,0 +1,12 @@
+{
+  "id": "emergency-info",
+  "name": "HSOS Emergency Info",
+  "packageName": "com.hsos.emergency_info",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "status": "integration-shell",
+  "description": "Emergency information shortcuts and supported Android integration; never replaces Android's emergency-call system.",
+  "releaseTagPattern": "hsos-emergency-info-v<semver>",
+  "apkAssetPattern": "hsos-emergency-info-<version>.apk"
+}

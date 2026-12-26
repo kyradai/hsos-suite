@@ -1,0 +1,13 @@
+{
+  "id": "settings",
+  "name": "HSOS Settings",
+  "packageName": "com.hsos.settings",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "core",
+  "status": "integration-shell",
+  "description": "HSOS application preferences and, in a future ROM, an integrated settings experience. Android-enforced settings remain under platform control.",
+  "releaseTagPattern": "hsos-settings-v<semver>",
+  "apkAssetPattern": "hsos-settings-<version>.apk"
+}

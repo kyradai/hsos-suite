@@ -1,0 +1,13 @@
+{
+  "id": "maps",
+  "name": "HSOS Maps",
+  "packageName": "com.hsos.maps",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Maps and navigation, with offline map support where licensing and data sources permit.",
+  "releaseTagPattern": "hsos-maps-v<semver>",
+  "apkAssetPattern": "hsos-maps-<version>.apk"
+}

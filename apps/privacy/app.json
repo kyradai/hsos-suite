@@ -1,0 +1,13 @@
+{
+  "id": "privacy",
+  "name": "HSOS Privacy",
+  "packageName": "com.hsos.privacy",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Permission information, privacy education, and links to Android privacy controls.",
+  "releaseTagPattern": "hsos-privacy-v<semver>",
+  "apkAssetPattern": "hsos-privacy-<version>.apk"
+}

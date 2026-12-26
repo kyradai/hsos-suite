@@ -1,0 +1,13 @@
+{
+  "id": "camera",
+  "name": "HSOS Camera",
+  "packageName": "com.hsos.camera",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "core",
+  "status": "integration-shell",
+  "description": "Camera capture, photo/video modes, camera controls exposed by the device, and MediaStore integration.",
+  "releaseTagPattern": "hsos-camera-v<semver>",
+  "apkAssetPattern": "hsos-camera-<version>.apk"
+}

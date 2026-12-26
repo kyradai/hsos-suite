@@ -1,0 +1,13 @@
+{
+  "id": "home",
+  "name": "HSOS Home",
+  "packageName": "com.hsos.home",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Smart-home client and optional integrations.",
+  "releaseTagPattern": "hsos-home-v<semver>",
+  "apkAssetPattern": "hsos-home-<version>.apk"
+}

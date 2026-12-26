@@ -1,0 +1,13 @@
+{
+  "id": "compass",
+  "name": "HSOS Compass",
+  "packageName": "com.hsos.compass",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Compass and orientation using available sensors.",
+  "releaseTagPattern": "hsos-compass-v<semver>",
+  "apkAssetPattern": "hsos-compass-<version>.apk"
+}

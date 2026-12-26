@@ -1,0 +1,13 @@
+{
+  "id": "wallet",
+  "name": "HSOS Wallet",
+  "packageName": "com.hsos.wallet",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Personal cards, loyalty information, and document organization; payment functionality is not assumed.",
+  "releaseTagPattern": "hsos-wallet-v<semver>",
+  "apkAssetPattern": "hsos-wallet-<version>.apk"
+}

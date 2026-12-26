@@ -1,0 +1,13 @@
+{
+  "id": "pdf",
+  "name": "HSOS PDF",
+  "packageName": "com.hsos.pdf",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "PDF viewer and editor: navigation, search, annotations, forms, page operations, signing, creation, and export.",
+  "releaseTagPattern": "hsos-pdf-v<semver>",
+  "apkAssetPattern": "hsos-pdf-<version>.apk"
+}

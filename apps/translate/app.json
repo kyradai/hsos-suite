@@ -1,0 +1,13 @@
+{
+  "id": "translate",
+  "name": "HSOS Translate",
+  "packageName": "com.hsos.translate",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Translation with offline language packs where suitable models are available.",
+  "releaseTagPattern": "hsos-translate-v<semver>",
+  "apkAssetPattern": "hsos-translate-<version>.apk"
+}

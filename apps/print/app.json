@@ -1,0 +1,13 @@
+{
+  "id": "print",
+  "name": "HSOS Print",
+  "packageName": "com.hsos.print",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Printing integration and print-job handling through Android's supported print framework.",
+  "releaseTagPattern": "hsos-print-v<semver>",
+  "apkAssetPattern": "hsos-print-<version>.apk"
+}

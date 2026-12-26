@@ -1,0 +1,13 @@
+{
+  "id": "phone",
+  "name": "HSOS Phone",
+  "packageName": "com.hsos.phone",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "core",
+  "status": "integration-shell",
+  "description": "Dial pad, call UI, incoming-call interface, call history, favorites, supported call screening, and carrier voicemail integration where available.",
+  "releaseTagPattern": "hsos-phone-v<semver>",
+  "apkAssetPattern": "hsos-phone-<version>.apk"
+}

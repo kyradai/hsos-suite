@@ -1,0 +1,13 @@
+{
+  "id": "accessibility",
+  "name": "HSOS Accessibility",
+  "packageName": "com.hsos.accessibility",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Accessibility helpers and shortcuts; accessibility services only where justified and explicitly enabled.",
+  "releaseTagPattern": "hsos-accessibility-v<semver>",
+  "apkAssetPattern": "hsos-accessibility-<version>.apk"
+}

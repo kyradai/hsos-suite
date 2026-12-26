@@ -1,0 +1,12 @@
+{
+  "id": "app-privacy",
+  "name": "HSOS App Privacy",
+  "packageName": "com.hsos.app_privacy",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "status": "integration-shell",
+  "description": "Installed-app overview and privacy-relevant information exposed by Android.",
+  "releaseTagPattern": "hsos-app-privacy-v<semver>",
+  "apkAssetPattern": "hsos-app-privacy-<version>.apk"
+}

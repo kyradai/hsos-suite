@@ -1,0 +1,13 @@
+{
+  "id": "remote",
+  "name": "HSOS Remote",
+  "packageName": "com.hsos.remote",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Remote desktop client using evaluated protocols.",
+  "releaseTagPattern": "hsos-remote-v<semver>",
+  "apkAssetPattern": "hsos-remote-<version>.apk"
+}

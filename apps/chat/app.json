@@ -1,0 +1,13 @@
+{
+  "id": "chat",
+  "name": "HSOS Chat",
+  "packageName": "com.hsos.chat",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Optional internet messaging using documented, interoperable protocols.",
+  "releaseTagPattern": "hsos-chat-v<semver>",
+  "apkAssetPattern": "hsos-chat-<version>.apk"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "scan",
+  "name": "HSOS Scan",
+  "packageName": "com.hsos.scan",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Document capture, page correction, PDF creation, and optional OCR.",
+  "releaseTagPattern": "hsos-scan-v<semver>",
+  "apkAssetPattern": "hsos-scan-<version>.apk"
+}

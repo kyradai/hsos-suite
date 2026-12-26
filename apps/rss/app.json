@@ -1,0 +1,13 @@
+{
+  "id": "rss",
+  "name": "HSOS RSS",
+  "packageName": "com.hsos.rss",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "RSS/Atom subscriptions, offline article reading, and feed organization.",
+  "releaseTagPattern": "hsos-rss-v<semver>",
+  "apkAssetPattern": "hsos-rss-<version>.apk"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "archive",
+  "name": "HSOS Archive",
+  "packageName": "com.hsos.archive",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Create and extract supported archive formats.",
+  "releaseTagPattern": "hsos-archive-v<semver>",
+  "apkAssetPattern": "hsos-archive-<version>.apk"
+}

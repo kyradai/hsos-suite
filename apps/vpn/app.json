@@ -1,0 +1,13 @@
+{
+  "id": "vpn",
+  "name": "HSOS VPN",
+  "packageName": "com.hsos.vpn",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "VPN client integration through Android VpnService; connection requires user approval.",
+  "releaseTagPattern": "hsos-vpn-v<semver>",
+  "apkAssetPattern": "hsos-vpn-<version>.apk"
+}

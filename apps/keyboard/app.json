@@ -1,0 +1,13 @@
+{
+  "id": "keyboard",
+  "name": "HSOS Keyboard",
+  "packageName": "com.hsos.keyboard",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "core",
+  "status": "integration-shell",
+  "description": "On-screen keyboard (IME), multilingual input, suggestions, layouts, privacy-conscious local dictionaries, and accessibility options.",
+  "releaseTagPattern": "hsos-keyboard-v<semver>",
+  "apkAssetPattern": "hsos-keyboard-<version>.apk"
+}

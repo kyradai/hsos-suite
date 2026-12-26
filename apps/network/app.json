@@ -1,0 +1,13 @@
+{
+  "id": "network",
+  "name": "HSOS Network",
+  "packageName": "com.hsos.network",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Network diagnostics, connection information, and troubleshooting tools.",
+  "releaseTagPattern": "hsos-network-v<semver>",
+  "apkAssetPattern": "hsos-network-<version>.apk"
+}

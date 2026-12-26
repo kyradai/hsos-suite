@@ -1,0 +1,13 @@
+{
+  "id": "podcasts",
+  "name": "HSOS Podcasts",
+  "packageName": "com.hsos.podcasts",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Podcast feeds, subscriptions, downloads, and playback.",
+  "releaseTagPattern": "hsos-podcasts-v<semver>",
+  "apkAssetPattern": "hsos-podcasts-<version>.apk"
+}

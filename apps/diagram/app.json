@@ -1,0 +1,13 @@
+{
+  "id": "diagram",
+  "name": "HSOS Diagram",
+  "packageName": "com.hsos.diagram",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Flowcharts, mind maps, and structured diagrams.",
+  "releaseTagPattern": "hsos-diagram-v<semver>",
+  "apkAssetPattern": "hsos-diagram-<version>.apk"
+}

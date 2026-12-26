@@ -1,0 +1,13 @@
+{
+  "id": "finance",
+  "name": "HSOS Finance",
+  "packageName": "com.hsos.finance",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Local-first budgeting, expenses, and personal finance records.",
+  "releaseTagPattern": "hsos-finance-v<semver>",
+  "apkAssetPattern": "hsos-finance-<version>.apk"
+}

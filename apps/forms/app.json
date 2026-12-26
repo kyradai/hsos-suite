@@ -1,0 +1,13 @@
+{
+  "id": "forms",
+  "name": "HSOS Forms",
+  "packageName": "com.hsos.forms",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Create and complete forms, subject to supported document formats.",
+  "releaseTagPattern": "hsos-forms-v<semver>",
+  "apkAssetPattern": "hsos-forms-<version>.apk"
+}

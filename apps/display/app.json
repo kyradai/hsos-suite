@@ -1,0 +1,13 @@
+{
+  "id": "display",
+  "name": "HSOS Display",
+  "packageName": "com.hsos.display",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Display information and shortcuts to system display settings.",
+  "releaseTagPattern": "hsos-display-v<semver>",
+  "apkAssetPattern": "hsos-display-<version>.apk"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "secure-notes",
+  "name": "HSOS Secure Notes",
+  "packageName": "com.hsos.secure_notes",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "status": "integration-shell",
+  "description": "Encrypted local notes.",
+  "releaseTagPattern": "hsos-secure-notes-v<semver>",
+  "apkAssetPattern": "hsos-secure-notes-<version>.apk"
+}

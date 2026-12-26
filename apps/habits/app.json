@@ -1,0 +1,13 @@
+{
+  "id": "habits",
+  "name": "HSOS Habits",
+  "packageName": "com.hsos.habits",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Habit tracking and reminders.",
+  "releaseTagPattern": "hsos-habits-v<semver>",
+  "apkAssetPattern": "hsos-habits-<version>.apk"
+}

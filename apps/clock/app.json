@@ -1,0 +1,13 @@
+{
+  "id": "clock",
+  "name": "HSOS Clock",
+  "packageName": "com.hsos.clock",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "core",
+  "status": "integration-shell",
+  "description": "Alarms, timers, stopwatch, world clock, and supported alarm scheduling.",
+  "releaseTagPattern": "hsos-clock-v<semver>",
+  "apkAssetPattern": "hsos-clock-<version>.apk"
+}

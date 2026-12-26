@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 fun StoreScreen() {
     var search by rememberSaveable { mutableStateOf("") }
     var selectedCategory by rememberSaveable { mutableStateOf<String?>(null) }
-    val categories = listOf("All", "Communication", "Sharing", "Files", "Office", "Productivity", "Media", "Internet")
+    val categories = listOf("All", "Core", "Communication", "Office", "Productivity", "Files", "Sharing", "Media", "Internet", "Connectivity", "Privacy", "Device", "Personal")
     val visibleApps = filterCatalog(initialCatalog, search, selectedCategory)
 
     Scaffold(
@@ -50,7 +50,7 @@ fun StoreScreen() {
                 title = {
                     Column {
                         Text("HSOS Store", fontWeight = FontWeight.SemiBold)
-                        Text("Apps made for your device", style = MaterialTheme.typography.labelMedium,
+                        Text("84 independent app targets", style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
@@ -130,8 +130,10 @@ private fun StoreAppCard(app: StoreApp) {
                 Spacer(Modifier.height(6.dp))
                 Text(
                     when (app.availability) {
-                        AppAvailability.AVAILABLE -> "Available"
-                        AppAvailability.IN_DEVELOPMENT -> "In development"
+                        AppAvailability.AVAILABLE -> "Available in a verified signed release"
+                        AppAvailability.PREVIEW -> "Store preview"
+                        AppAvailability.IN_DEVELOPMENT -> "Feature implementation in development"
+                        AppAvailability.INTEGRATION_SHELL -> "First-build integration shell · feature work pending"
                         AppAvailability.PLANNED -> "Planned"
                     },
                     style = MaterialTheme.typography.labelSmall,

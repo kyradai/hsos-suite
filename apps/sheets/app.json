@@ -1,0 +1,13 @@
+{
+  "id": "sheets",
+  "name": "HSOS Sheets",
+  "packageName": "com.hsos.sheets",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Spreadsheet editor with worksheets, formulas, formatting, charts, sorting, filtering, and CSV support.",
+  "releaseTagPattern": "hsos-sheets-v<semver>",
+  "apkAssetPattern": "hsos-sheets-<version>.apk"
+}

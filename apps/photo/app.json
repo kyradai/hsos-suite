@@ -1,0 +1,13 @@
+{
+  "id": "photo",
+  "name": "HSOS Photo",
+  "packageName": "com.hsos.photo",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Basic photo editing, cropping, adjustments, and export.",
+  "releaseTagPattern": "hsos-photo-v<semver>",
+  "apkAssetPattern": "hsos-photo-<version>.apk"
+}

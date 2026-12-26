@@ -1,0 +1,13 @@
+{
+  "id": "apps",
+  "name": "HSOS Apps",
+  "packageName": "com.hsos.apps",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Installed-application overview using package visibility rules and permitted APIs.",
+  "releaseTagPattern": "hsos-apps-v<semver>",
+  "apkAssetPattern": "hsos-apps-<version>.apk"
+}

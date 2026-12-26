@@ -1,0 +1,13 @@
+{
+  "id": "health",
+  "name": "HSOS Health",
+  "packageName": "com.hsos.health",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Personal health journal and user-controlled data import.",
+  "releaseTagPattern": "hsos-health-v<semver>",
+  "apkAssetPattern": "hsos-health-<version>.apk"
+}

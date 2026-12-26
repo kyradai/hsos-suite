@@ -1,0 +1,13 @@
+{
+  "id": "music",
+  "name": "HSOS Music",
+  "packageName": "com.hsos.music",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Local audio library, playlists, queue, metadata, playback, and audio focus.",
+  "releaseTagPattern": "hsos-music-v<semver>",
+  "apkAssetPattern": "hsos-music-<version>.apk"
+}

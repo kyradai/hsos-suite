@@ -1,0 +1,13 @@
+{
+  "id": "bluetooth",
+  "name": "HSOS Bluetooth",
+  "packageName": "com.hsos.bluetooth",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Bluetooth device discovery and diagnostics within Android permission and pairing rules.",
+  "releaseTagPattern": "hsos-bluetooth-v<semver>",
+  "apkAssetPattern": "hsos-bluetooth-<version>.apk"
+}

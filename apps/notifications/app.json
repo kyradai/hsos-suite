@@ -1,0 +1,13 @@
+{
+  "id": "notifications",
+  "name": "HSOS Notifications",
+  "packageName": "com.hsos.notifications",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Notification preferences and helpers; notification-listener access only when a feature genuinely requires it.",
+  "releaseTagPattern": "hsos-notifications-v<semver>",
+  "apkAssetPattern": "hsos-notifications-<version>.apk"
+}

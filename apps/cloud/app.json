@@ -1,0 +1,13 @@
+{
+  "id": "cloud",
+  "name": "HSOS Cloud",
+  "packageName": "com.hsos.cloud",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Optional client for compatible cloud-storage services; no mandatory HSOS cloud.",
+  "releaseTagPattern": "hsos-cloud-v<semver>",
+  "apkAssetPattern": "hsos-cloud-<version>.apk"
+}

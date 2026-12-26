@@ -1,0 +1,13 @@
+{
+  "id": "messages",
+  "name": "HSOS Messages",
+  "packageName": "com.hsos.messages",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "core",
+  "status": "integration-shell",
+  "description": "SMS and MMS conversations, attachments, group messaging where supported, search, notifications, and spam controls.",
+  "releaseTagPattern": "hsos-messages-v<semver>",
+  "apkAssetPattern": "hsos-messages-<version>.apk"
+}

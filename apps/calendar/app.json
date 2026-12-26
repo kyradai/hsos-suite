@@ -1,0 +1,13 @@
+{
+  "id": "calendar",
+  "name": "HSOS Calendar",
+  "packageName": "com.hsos.calendar",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Events, calendar views, reminders, and Android Calendar Provider integration.",
+  "releaseTagPattern": "hsos-calendar-v<semver>",
+  "apkAssetPattern": "hsos-calendar-<version>.apk"
+}

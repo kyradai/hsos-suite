@@ -1,0 +1,13 @@
+{
+  "id": "weather",
+  "name": "HSOS Weather",
+  "packageName": "com.hsos.weather",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Weather information through configurable providers.",
+  "releaseTagPattern": "hsos-weather-v<semver>",
+  "apkAssetPattern": "hsos-weather-<version>.apk"
+}

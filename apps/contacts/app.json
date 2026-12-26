@@ -1,0 +1,13 @@
+{
+  "id": "contacts",
+  "name": "HSOS Contacts",
+  "packageName": "com.hsos.contacts",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "core",
+  "status": "integration-shell",
+  "description": "Contact creation and editing, groups, favorites, photos, search, import/export, and Android Contacts Provider integration.",
+  "releaseTagPattern": "hsos-contacts-v<semver>",
+  "apkAssetPattern": "hsos-contacts-<version>.apk"
+}

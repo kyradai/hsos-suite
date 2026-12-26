@@ -1,0 +1,13 @@
+{
+  "id": "slides",
+  "name": "HSOS Slides",
+  "packageName": "com.hsos.slides",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Presentation editor with slides, layouts, text, images, shapes, charts, presenter mode, and export.",
+  "releaseTagPattern": "hsos-slides-v<semver>",
+  "apkAssetPattern": "hsos-slides-<version>.apk"
+}

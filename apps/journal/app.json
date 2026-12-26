@@ -1,0 +1,13 @@
+{
+  "id": "journal",
+  "name": "HSOS Journal",
+  "packageName": "com.hsos.journal",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Private, local-first personal journal.",
+  "releaseTagPattern": "hsos-journal-v<semver>",
+  "apkAssetPattern": "hsos-journal-<version>.apk"
+}

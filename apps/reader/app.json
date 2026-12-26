@@ -1,0 +1,13 @@
+{
+  "id": "reader",
+  "name": "HSOS Reader",
+  "packageName": "com.hsos.reader",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "E-book reading, including EPUB and other evaluated formats.",
+  "releaseTagPattern": "hsos-reader-v<semver>",
+  "apkAssetPattern": "hsos-reader-<version>.apk"
+}

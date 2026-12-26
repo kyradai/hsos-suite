@@ -1,0 +1,13 @@
+{
+  "id": "comics",
+  "name": "HSOS Comics",
+  "packageName": "com.hsos.comics",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Local comic and image-based book reading.",
+  "releaseTagPattern": "hsos-comics-v<semver>",
+  "apkAssetPattern": "hsos-comics-<version>.apk"
+}

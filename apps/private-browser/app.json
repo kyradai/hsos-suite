@@ -1,0 +1,12 @@
+{
+  "id": "private-browser",
+  "name": "HSOS Private Browser",
+  "packageName": "com.hsos.private_browser",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "status": "integration-shell",
+  "description": "May be a mode within Browser rather than a separate application.",
+  "releaseTagPattern": "hsos-private-browser-v<semver>",
+  "apkAssetPattern": "hsos-private-browser-<version>.apk"
+}

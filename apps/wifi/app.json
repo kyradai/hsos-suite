@@ -1,0 +1,13 @@
+{
+  "id": "wifi",
+  "name": "HSOS Wi-Fi",
+  "packageName": "com.hsos.wifi",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Wi-Fi information and user-mediated configuration through supported Android APIs.",
+  "releaseTagPattern": "hsos-wifi-v<semver>",
+  "apkAssetPattern": "hsos-wifi-<version>.apk"
+}

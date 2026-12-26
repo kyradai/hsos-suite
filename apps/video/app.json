@@ -1,0 +1,13 @@
+{
+  "id": "video",
+  "name": "HSOS Video",
+  "packageName": "com.hsos.video",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Local video playback, subtitles, playback controls, and supported formats.",
+  "releaseTagPattern": "hsos-video-v<semver>",
+  "apkAssetPattern": "hsos-video-<version>.apk"
+}

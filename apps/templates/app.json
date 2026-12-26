@@ -1,0 +1,13 @@
+{
+  "id": "templates",
+  "name": "HSOS Templates",
+  "packageName": "com.hsos.templates",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Reusable document, spreadsheet, presentation, and form templates.",
+  "releaseTagPattern": "hsos-templates-v<semver>",
+  "apkAssetPattern": "hsos-templates-<version>.apk"
+}

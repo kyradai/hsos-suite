@@ -22,7 +22,7 @@ jobs:
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace --locked
   android:
-    name: Android app verification
+    name: Build, test and lint the entire HSOS Suite
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -38,42 +38,34 @@ jobs:
       - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
         with:
           gradle-version: '9.5.0'
-      - name: Run unit tests for every app
-        run: |
-          gradle \
-            :apps:store:testDebugUnitTest \
-            :apps:calculator:testDebugUnitTest \
-            :apps:notes:testDebugUnitTest \
-            :apps:tasks:testDebugUnitTest
-      - name: Run Android lint for every app
-        run: |
-          gradle \
-            :apps:store:lintRelease \
-            :apps:calculator:lintRelease \
-            :apps:notes:lintRelease \
-            :apps:tasks:lintRelease
-      - name: Compile every release APK
-        run: |
-          gradle \
-            :apps:store:assembleRelease \
-            :apps:calculator:assembleRelease \
-            :apps:notes:assembleRelease \
-            :apps:tasks:assembleRelease
-      - name: Validate release APK package IDs and hashes
+      - name: Test, lint and assemble every app in one Gradle build
+        run: gradle hsosSuite
+      - name: Validate every APK package ID and calculate hashes
         shell: bash
         run: |
           set -euo pipefail
-          for APP in store calculator notes tasks; do
-            case "$APP" in
-              store) PACKAGE="com.hsos.store" ;;
-              calculator) PACKAGE="com.hsos.calculator" ;;
-              notes) PACKAGE="com.hsos.notes" ;;
-              tasks) PACKAGE="com.hsos.tasks" ;;
-            esac
-            APK="apps/$APP/build/outputs/apk/release/$APP-release-unsigned.apk"
-            test -s "$APK"
-            "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging "$APK" | grep -F "package: name='$PACKAGE'"
-            sha256sum "$APK"
-          done
-      # APKs are never uploaded to Actions artifacts. Signed production APKs
-      # will be published directly to GitHub Releases after signing is configured.
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path(".")
+          catalog = json.loads((root / "catalog/app-catalog.json").read_text())
+          aapt = pathlib.Path(os.environ["ANDROID_HOME"]) / "build-tools/37.0.0/aapt"
+          apps = catalog["apps"]
+          if len(apps) != 84:
+              raise SystemExit(f"Expected 84 APK targets, found {len(apps)}")
+          seen_ids, seen_packages = set(), set()
+          for app in apps:
+              app_id, package_name = app["id"], app["packageName"]
+              if app_id in seen_ids or package_name in seen_packages:
+                  raise SystemExit(f"Duplicate app ID or package: {app_id} / {package_name}")
+              seen_ids.add(app_id); seen_packages.add(package_name)
+              apk = root / "apps" / app_id / "build/outputs/apk/release" / f"{app_id}-release-unsigned.apk"
+              if not apk.is_file() or apk.stat().st_size == 0:
+                  raise SystemExit(f"Missing release APK: {apk}")
+              result = subprocess.run([str(aapt), "dump", "badging", str(apk)], check=True, capture_output=True, text=True)
+              if f"package: name='{package_name}'" not in result.stdout:
+                  raise SystemExit(f"Package mismatch for {apk}: expected {package_name}")
+              print(f"{app_id:20} {hashlib.sha256(apk.read_bytes()).hexdigest()}  {apk}")
+          print(f"Validated {len(apps)} separate release APKs.")
+          PY
+      # Never upload APKs as Actions artifacts. Signed production APKs are
+      # published directly to GitHub Releases after signing is configured.

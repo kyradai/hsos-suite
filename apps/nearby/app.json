@@ -1,0 +1,13 @@
+{
+  "id": "nearby",
+  "name": "HSOS Nearby",
+  "packageName": "com.hsos.nearby",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Nearby-device discovery and local connection utilities, using supported Android APIs.",
+  "releaseTagPattern": "hsos-nearby-v<semver>",
+  "apkAssetPattern": "hsos-nearby-<version>.apk"
+}

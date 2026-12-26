@@ -1,0 +1,13 @@
+{
+  "id": "calls",
+  "name": "HSOS Calls",
+  "packageName": "com.hsos.calls",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Optional internet voice/video calling; distinct from the cellular Phone application.",
+  "releaseTagPattern": "hsos-calls-v<semver>",
+  "apkAssetPattern": "hsos-calls-<version>.apk"
+}

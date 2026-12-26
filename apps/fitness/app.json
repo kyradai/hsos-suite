@@ -1,0 +1,13 @@
+{
+  "id": "fitness",
+  "name": "HSOS Fitness",
+  "packageName": "com.hsos.fitness",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Personal activity and fitness journal.",
+  "releaseTagPattern": "hsos-fitness-v<semver>",
+  "apkAssetPattern": "hsos-fitness-<version>.apk"
+}

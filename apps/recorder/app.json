@@ -1,0 +1,13 @@
+{
+  "id": "recorder",
+  "name": "HSOS Recorder",
+  "packageName": "com.hsos.recorder",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Voice and audio recording, subject to microphone permission and background restrictions.",
+  "releaseTagPattern": "hsos-recorder-v<semver>",
+  "apkAssetPattern": "hsos-recorder-<version>.apk"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "diagnostics",
+  "name": "HSOS Diagnostics",
+  "packageName": "com.hsos.diagnostics",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Device troubleshooting and diagnostic reports based on available interfaces.",
+  "releaseTagPattern": "hsos-diagnostics-v<semver>",
+  "apkAssetPattern": "hsos-diagnostics-<version>.apk"
+}

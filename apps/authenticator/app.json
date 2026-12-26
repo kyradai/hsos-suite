@@ -1,0 +1,13 @@
+{
+  "id": "authenticator",
+  "name": "HSOS Authenticator",
+  "packageName": "com.hsos.authenticator",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minimumAndroidApi": 26,
+  "tier": "extended",
+  "status": "integration-shell",
+  "description": "Time-based one-time passwords (TOTP) and protected secret storage.",
+  "releaseTagPattern": "hsos-authenticator-v<semver>",
+  "apkAssetPattern": "hsos-authenticator-<version>.apk"
+}
