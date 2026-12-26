@@ -70,7 +70,7 @@ GitHub Actions must:
 - Check Rust format/clippy/tests, Android unit tests/lint/build checks, app metadata validation, and applicable emulator tests.
 - Build every implemented app independently.
 - Keep all APK outputs ephemeral on the runner. **Never upload APKs to Actions artifacts**, even as an intermediate handoff.
-- Only publish production signed APKs through an explicitly versioned release workflow after all required checks pass.
+- Only publish production signed APKs through an explicitly versioned release workflow after all required checks pass. Use per-app tags in the form `hsos-<app-id>-v<semver>` (for example, `hsos-writer-v1.0.0`); each tag builds and publishes only that app to its own GitHub Release page.
 - Upload APKs directly to GitHub Releases, include checksums/fingerprints/release notes, and verify the actual Release and assets afterward.
 - Use least-privilege workflow permissions and pin third-party Actions by full commit SHA.
 
@@ -104,6 +104,6 @@ Phone, SMS, Bluetooth, camera, Wi-Fi Direct, Quick Share/AirDrop interoperabilit
 5. Implement HSOS Share system Sharesheet route first; then develop the separate HSOS protocol in small, testable stages. Keep future SDK and browser routes behind feature/provider interfaces until their gates are met.
 6. Build the remaining catalogue in small groups, with an explicit feature scope and test plan for each app.
 7. Add user-owned signing secrets and release publication only when the user is ready.
-8. After each commit, check the exact GitHub Actions run. After each release, verify the exact published APK assets.
+8. After each commit, check the exact GitHub Actions run. After each release, verify the exact published APK assets. The Store catalogue must point to exact versioned release assets, never a guessed latest-APK URL.
 
 **The priority is correctness, security, reproducibility, and truthful compatibility claims—not maximum APK count or fastest delivery.**
