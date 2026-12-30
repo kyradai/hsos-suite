@@ -6,7 +6,42 @@ HSOS Suite is a family of independent Android applications intended to replace a
 
 > **Project boundary:** HSOS Suite is an Android application ecosystem. It is not HomeServer OS, a Linux distribution, an Android ROM, or a server-management platform. A future HSOS Android ROM is a separate platform project that may preinstall and integrate HSOS Suite applications.
 
-**Status:** The repository contains individual Android APK targets for the full 84-app catalogue. Calculator, Notes, and Tasks have initial app-specific functionality. The other catalogue apps currently use a shared Android integration shell: supported system flows are available, while their dedicated editors, services, protocol clients, and security-sensitive features remain in development. A single `gradle hsosSuite` task tests, lints, and assembles every app. No app is described as feature-complete merely because its APK builds.
+**Status:** The repository defines 84 independently installable Android APK targets. A subset now has dedicated native screens and local functionality; most targets still use a shared Android integration shell with system-intent handoffs rather than complete app-specific implementations. The verified implementation snapshot below distinguishes working features from planned work. The `hsosSuite` CI task checks the Rust workspace and tests, lints, assembles, signs, validates, and publishes all 84 APKs. A successful APK build is not evidence that an app is feature-complete.
+
+
+## Verified implementation snapshot
+
+This section describes source code that exists on `main`; it is not a roadmap or a claim of feature completeness. It must be updated whenever implementation changes.
+
+### Dedicated app functionality present in source
+
+| App or group | Verified implementation | Important limits |
+|---|---|---|
+| **Calculator** | Native Compose calculator screen, expression parser/evaluator, and evaluator unit tests. | The current implementation is a basic expression calculator, not the full planned scientific/programmer/unit-conversion suite. |
+| **Notes** | Native note list and editor with create, edit, delete, search, and local private-preferences persistence; unit tests exist. | No sync, attachments, rich-text editor, or multi-device storage yet. |
+| **Tasks** | Native task list with create, edit, delete, completion toggles, search, All/Active/Done filters, and local persistence; unit tests exist. | Recurrence, due-date scheduling, and reminder delivery are not implemented yet. |
+| **Contacts** | Native contact browser, runtime `READ_CONTACTS` request with an explanation and denial/retry state, search by name/number, add through Android's contact editor, open contact details, and call/message handoffs. | The current screen is a phone-number contact browser; in-app editing, groups, favorites, import/export, and full contact management are not complete. |
+| **Phone** | Native numeric dial pad and number entry; opens Android's system dialler with `ACTION_DIAL`. | Not a default dialler; it does not place calls itself or provide incoming-call UI, call history, favorites, or call screening. |
+| **Calendar** | Local offline event list with event creation, deletion, and private on-device persistence. | No full calendar grid, recurring events, reminders, or native Calendar Provider synchronization yet. |
+| **Weather** | City lookup, current conditions, seven-day forecast through Open-Meteo, cached snapshots, and cached-data fallback when refresh fails. | Requires network access for new locations and fresh forecasts; it is not a fully offline weather service. |
+| **Launcher** | Native app drawer, installed-app discovery, search, icon customization, and monochrome icon-mask handling with adaptive-icon support where available. | This is an early launcher implementation; widgets, folders, gestures, and full home-screen replacement behavior are not complete. |
+| **Device utilities** | Shared native information screens for device, storage, battery, sensors, compass, and display; reads available device/sensor/battery information and links to Android settings where appropriate. | These are information and settings-shortcut tools, not privileged system-control apps. |
+| **Store** | Native catalogue browsing/filtering, web-service entries, latest GitHub release lookup, and links to published APK assets. | It does not silently install apps, provide a complete in-app download manager, or yet provide full installed-version/update management. |
+
+### Integration-shell apps
+
+The remaining catalogue entries currently route through a shared Compose integration screen. Depending on the app, that screen can show its catalogue description and offer supported Android intents, settings pages, document pickers, external web services, or an informational status. These handoffs are useful starting points, but they are **not** implementations of the planned native app.
+
+In particular, the presence of APK targets for Writer, Sheets, Slides, PDF, Messages, Files, Gallery, Music, Mail, Maps, Translate, VPN, Vault, and the other catalogue entries must not be interpreted as those full applications already existing.
+
+### Rust implementation status
+
+The Cargo workspace currently contains one crate, `hsos-core`. Its implemented functionality is a validated `AppId` type and unit tests. The repository does **not yet** contain the planned shared Rust database, crypto, networking, sync, office/PDF engines, or Kotlin–Rust UniFFI/JNI bridge. Most app behavior is currently Kotlin/Jetpack Compose or Android integration code. Rust-first application logic remains an active architecture task.
+
+### Build and release pipeline
+
+The `.github/workflows/ci.yml` workflow runs Rust formatting, Clippy, and tests, then runs the single `hsosSuite` Gradle task across the app modules. It validates that the catalogue contains 84 targets, checks APK package IDs, verifies release signatures and a consistent signing certificate, calculates SHA-256 hashes, and publishes the signed APKs as GitHub Release assets. APK availability is confirmed only after the workflow completes and the release assets are verified.
+
 
 ---
 
@@ -838,6 +873,7 @@ Before adding a dependency or creating a new application, consider:
 7. Can the behavior be tested on a real device?
 
 Keep changes focused. Prefer short implementation/test cycles and document platform limitations clearly.
+- Update this README in the same change whenever app functionality, architecture, build behavior, or verified completion status changes. Describe only what is present in source and tests; keep planned features clearly separate.
 
 ---
 
@@ -870,7 +906,7 @@ Every dependency, font, icon, document engine, model, and bundled asset must hav
 
 ## Project status
 
-**Current stage:** planning and repository foundation.
+**Current stage:** early implementation. The repository and 84-target signed-release pipeline exist; a limited set of apps has dedicated functionality, while most catalogue targets remain integration shells. Progress claims must be based on source, tests, and verified release assets.
 
 The catalogue describes intended applications and capabilities. Implementation status, Android compatibility, performance, security, and release availability must be updated only when verified by code, tests, and published artifacts.
 
