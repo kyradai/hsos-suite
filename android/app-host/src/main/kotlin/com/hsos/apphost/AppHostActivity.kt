@@ -30,6 +30,7 @@ class AppHostActivity : ComponentActivity() {
                 when (profile.id) {
                     "launcher" -> LauncherScreen()
                     "contacts" -> ContactsScreen()
+                    "phone" -> PhoneScreen()
                     "weather" -> WeatherScreen()
                     "calendar" -> OfflineCalendarScreen()
                     "device", "storage", "battery", "sensors", "compass", "display" -> DeviceToolsScreen(profile.id)
