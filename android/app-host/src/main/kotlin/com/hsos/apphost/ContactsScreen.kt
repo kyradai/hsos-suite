@@ -74,7 +74,7 @@ private fun readContacts(context: android.content.Context): List<ContactEntry> {
     return result
 }
 
-@androidx.compose.material3.ExperimentalMaterial3Api
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun ContactsScreen() {
     val context = LocalContext.current
